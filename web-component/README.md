@@ -43,6 +43,7 @@ switches between them, are other elements, and each works alone. The data is wri
   <timeline-rail for="go" label="Timeline" default></timeline-rail>
   <outline-list  for="go" label="List"></outline-list>
   <outline-table for="go" label="Table" columns="date, text"></outline-table>
+  <outline-gantt for="go" label="Gantt"></outline-gantt>
 </view-switcher>
 ```
 
@@ -52,6 +53,7 @@ switches between them, are other elements, and each works alone. The data is wri
 | `<timeline-rail>` | the timeline | `for`, `grouped` |
 | `<outline-list>` | a plain bulleted list | `for` |
 | `<outline-table>` | a table | `for`, `columns` (`date`, `title`, `text`, `image`; default: those with data) |
+| `<outline-gantt>` | a Gantt chart: items with a date range (`3000 BC – 500 BC`, `420 kya – 200 kya`, `1950 – present`) are bars on one time scale, a single year is a dot | `for`, `from`, `to` (ends of the scale), `ticks` (step in years) |
 | `<view-switcher>` | a **View** dropdown (top right) showing one child at a time | `default="Table"` or `view="Table"` (a label); on a child: `label`, `default` |
 
 * **Default view.** The child with the `default` attribute, else `default="Label"` on the switcher, else the first.

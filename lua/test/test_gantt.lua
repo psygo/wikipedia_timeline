@@ -30,6 +30,16 @@ a, b = range( '800 BCE – 146 BCE' ); same( 'bce', a, -800 )
 a = range( 'Unknown' ); check( 'unreadable gives nil', a == nil )
 a = range( nil ); check( 'nil gives nil', a == nil )
 
+-- years before the present
+a, b = range( '3.3 mya' ); same( 'mya', a, -3300000 )
+a, b = range( '420 kya – 200 kya' ); same( 'kya start', a, -420000 ); same( 'kya end', b, -200000 )
+a, b = range( '420 – 200 kya' ); same( 'shared unit start', a, -420000 ); same( 'shared unit end', b, -200000 )
+a, b = range( 'c. 40,000 years ago' ); same( 'years ago', a, -40000 )
+a, b = range( '1.8 mya – 400 kya' ); same( 'mixed units', a, -1800000 ); same( 'mixed units end', b, -400000 )
+local deepOut = gantt.gantt( mw.frame( { text = '!!* 3.3 mya – 1.8 mya ;; Tools\n!!* 400 kya ;; Fire' } ) )
+has( 'mya labels', deepOut, ' mya<' )
+has( 'half a million', deepOut, '>0.5 mya<' )
+
 -- the chart
 local text = "!!== Ancient ==\n!!* 3000 BC – 1000 BC ;; Egyptian ;; Hieroglyphs\n!!* '''800 BC – 146 BC''' Greek\n!!== Modern ==\n!!* 1202 ;; Liber Abaci\n!!* 1950 – present ;; Computing\n!!* Unknown ;; No date"
 local out = gantt.gantt( mw.frame( { text = text } ) )

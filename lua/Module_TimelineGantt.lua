@@ -17,7 +17,8 @@
 --   Rows:      each event of the outline; the label is its title (or its text if it has no title).
 --   Dates:     "3000 BC – 500 BC", "3000–2500 BC" (BC/BCE/AD/CE; an era is shared by both ends when
 --              only the last one has it), "1846", "c. 1800 – 1600 BC", "500 – present" (now; the bar
---              fades out). A date that is a single year is a dot (a milestone). A date that cannot be
+--              fades out), and years before the present: "3.3 mya", "420 kya – 200 kya", "40,000 years ago"
+--              (a scale that starts that far back is labelled in kya or mya). A date that is a single year is a dot (a milestone). A date that cannot be
 --              read gives a row without a bar.
 --   Sections:  a section line is a heading row; each top-level section has its own colour.
 --   Nested:    the events of a nested timeline (!!**) are rows too, indented.
@@ -69,21 +70,29 @@ local function plain( s )
 	return trim( s ) or ''
 end
 
--- one end of a range: number and era ('BC', 'AD' or nil), or 'now'
+-- one end of a range: { n, era = 'BC' | 'AD' | nil, ago = multiplier | nil } or { now = true }.
+-- "ago": years before the present, as "3.3 mya", "420 kya", "40,000 years ago"
 local function readEnd( s )
 	local l = s:lower()
 	if l:match( 'present' ) or l:match( '^%s*now' ) or l:match( 'ongoing' ) or l:match( 'today' ) then return { now = true } end
-	local n = s:match( '%d[%d,]*' )
+	local n = s:match( '%d[%d,]*%.?%d*' )
 	if not n then return nil end
 	n = tonumber( ( n:gsub( ',', '' ) ) )
+	if not n then return nil end
+	local ago
+	if l:match( 'mya' ) or l:match( '%f[%a]ma%f[%A]' ) then ago = 1000000
+	elseif l:match( 'kya' ) or l:match( '%f[%a]ka%f[%A]' ) then ago = 1000
+	elseif l:match( 'years? ago' ) or l:match( '%f[%a]ya%f[%A]' ) then ago = 1 end
 	local era
-	if l:match( 'bce' ) or l:match( '%f[%a]bc%f[%A]' ) or l:match( 'b%.c%.' ) then era = 'BC'
+	if ago then era = nil
+	elseif l:match( 'bce' ) or l:match( '%f[%a]bc%f[%A]' ) or l:match( 'b%.c%.' ) then era = 'BC'
 	elseif l:match( '%f[%a]ce%f[%A]' ) or l:match( '%f[%a]ad%f[%A]' ) or l:match( 'a%.d%.' ) then era = 'AD' end
-	return { n = n, era = era }
+	return { n = n, era = era, ago = ago }
 end
 
 local function value( e )
 	if e.now then return thisYear() end
+	if e.ago then return -e.n * e.ago end
 	return e.era == 'BC' and -e.n or e.n
 end
 
@@ -100,10 +109,12 @@ function p.parseDate( raw )
 		if a and a ~= '' and b then return nil end
 		return value( ea ), value( ea ), false
 	end
+	-- a unit written on the last end only ("420 – 200 kya"): the first takes it
+	if eb.ago and not ea.ago and not ea.now and not ea.era then ea.ago = eb.ago end
 	-- an era written on one end only: the first takes the second's; the second is AD unless that would
 	-- end before the start
-	if not ea.now and not ea.era then ea.era = eb.era or 'AD' end
-	if not eb.now and not eb.era then
+	if not ea.now and not ea.era and not ea.ago then ea.era = eb.era or 'AD' end
+	if not eb.now and not eb.era and not eb.ago then
 		eb.era = ( ea.era == 'BC' and eb.n <= ea.n ) and 'BC' or 'AD'
 	end
 	local x, y = value( ea ), value( eb )
@@ -111,7 +122,17 @@ function p.parseDate( raw )
 	return x, y, eb.now == true
 end
 
-local function yearLabel( y, anyBC )
+-- a number with at most two decimals and no trailing zeros
+local function num( x )
+	local s = string.format( '%.2f', x )
+	if s:find( '.', 1, true ) then s = s:gsub( '0+$', '' ):gsub( '%.$', '' ) end
+	return s
+end
+
+-- deep: the scale starts far back, so years are counted back from the present (kya, mya)
+local function yearLabel( y, anyBC, deep )
+	if deep == 'mya' then return y == 0 and 'now' or ( num( -y / 1000000 ) .. ' mya' ) end
+	if deep == 'kya' then return y == 0 and 'now' or ( num( -y / 1000 ) .. ' kya' ) end
 	if y < 0 then return ( -y ) .. ' BC' end
 	if anyBC then return y == 0 and '1 AD' or ( y .. ' AD' ) end
 	return tostring( y )
@@ -124,13 +145,6 @@ local function niceStep( span )
 		if m * mag >= raw then return m * mag end
 	end
 	return 10 * mag
-end
-
--- a number with at most two decimals and no trailing zeros
-local function num( x )
-	local s = string.format( '%.2f', x )
-	if s:find( '.', 1, true ) then s = s:gsub( '0+$', '' ):gsub( '%.$', '' ) end
-	return s
 end
 
 -- position of a year on the scale, in % (kept inside the chart)
@@ -183,6 +197,7 @@ function p.gantt( frame )
 	if to <= from then to = from + 1 end
 	local span = to - from
 	if from < 0 then anyBC = true end
+	local deep = from <= -1000000 and 'mya' or from <= -30000 and 'kya' or nil
 
 	local out = {}
 	local function add( s ) out[ #out + 1 ] = s end
@@ -239,7 +254,7 @@ function p.gantt( frame )
 	for _, tk in ipairs( ticks ) do
 		local x = tonumber( pct( tk, from, span ) )
 		add( '<span' .. ( x < 4 and ' class="wt-gantt__tick--first"' or x > 96 and ' class="wt-gantt__tick--last"' or '' )
-			.. ' style="left:' .. pct( tk, from, span ) .. '%">' .. yearLabel( tk, anyBC ) .. '</span>' )
+			.. ' style="left:' .. pct( tk, from, span ) .. '%">' .. yearLabel( tk, anyBC, deep ) .. '</span>' )
 	end
 	add( '</div></div>' )
 	return table.concat( out )

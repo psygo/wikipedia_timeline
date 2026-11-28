@@ -58,7 +58,13 @@ only shows one of its children at a time. None of them knows about the others. T
 	<timeline-rail for="inv" label="Timeline" default></timeline-rail>
 	<outline-list for="inv" label="List"></outline-list>
 	<outline-table for="inv" label="Table"></outline-table>
+	<outline-gantt for="inv" label="Gantt"></outline-gantt>
 </view-switcher>
+
+<h2>The Gantt view</h2>
+<p class="note">Items with a date range (<code>3.3 Mya – 2.6 Mya</code>, <code>3000 BC – 500 BC</code>, <code>1950 – present</code>) are bars on one
+shared scale, a single year is a dot. <code>&lt;outline-gantt&gt;</code> takes <code>from</code>, <code>to</code> and <code>ticks</code>. The same rules and styles as Module:TimelineGantt on Wikipedia.</p>
+<outline-gantt for="inv"></outline-gantt>
 
 <h2>Starting in another view, choosing table columns</h2>
 <view-switcher default="Table">
