@@ -29,7 +29,12 @@ end
 
 -- The outline syntax is read by the parser of Module:TimelineRail; this module only draws it differently.
 -- (|parser=TimelineRail/sandbox reads it with the sandbox copy, for testing.)
-local function parse( text, parser ) return require( 'Module:' .. ( parser or 'TimelineRail' ) ).parseOutline( text ) end
+-- |parser= may only name Module:TimelineRail or one of its subpages (TimelineRail/sandbox): the argument must
+-- not be a way to load any other module.
+local function parse( text, parser )
+	if parser and not parser:match( '^TimelineRail[%w/_ %-]*$' ) then parser = nil end
+	return require( 'Module:' .. ( parser or 'TimelineRail' ) ).parseOutline( text )
+end
 
 local function itemText( ch )
 	local text = trim( table.concat( ch.text, ' ' ) )

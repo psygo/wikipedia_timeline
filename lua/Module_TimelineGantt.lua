@@ -53,7 +53,12 @@ local function getArgs( frame )
 	return args
 end
 
-local function parse( text, parser ) return require( 'Module:' .. ( parser or 'TimelineRail' ) ).parseOutline( text ) end
+-- |parser= may only name Module:TimelineRail or one of its subpages (TimelineRail/sandbox): the argument must
+-- not be a way to load any other module.
+local function parse( text, parser )
+	if parser and not parser:match( '^TimelineRail[%w/_ %-]*$' ) then parser = nil end
+	return require( 'Module:' .. ( parser or 'TimelineRail' ) ).parseOutline( text )
+end
 
 local function thisYear()
 	local ok, y = pcall( function() return tonumber( os.date( '%Y' ) ) end )
