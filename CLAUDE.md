@@ -12,8 +12,9 @@ every wiki page and the file to paste into it; `lua/README.md` has the step by s
 - Run the Lua tests with `luajit lua/test/test.lua` before committing changes to `lua/`.
 - Every push triggers the GitHub Pages deploy (`.github/workflows/pages.yml`). After each push, check it:
   `gh run list --limit 1` (wait with `gh run watch`). If it failed, read `gh run view <id> --log-failed`: a
-  transient GitHub error (HTTP 5xx from `deploy-pages`) gets `gh run rerun <id> --failed`; anything else is
-  fixed in a new commit. Do not report a task as done while the latest run is red, and say so if it stays red.
+  transient GitHub error (HTTP 5xx, or "Fetching artifact metadata failed", from `deploy-pages`) gets a fresh run with
+  `gh workflow run pages.yml` (not `gh run rerun`: a re-run of the same run keeps the first attempt's `github-pages`
+  artifact and fails again); anything else is fixed in a new commit. Do not report a task as done while the latest run is red, and say so if it stays red.
 - Whenever you tell me which files to update on Wikipedia, give a table: one row per page, with a link to the
   file in this repo to paste from and a link to the wiki page's edit form (and what changed in it).
 - Drafts in `drafts/` are generated: change the converter in `tools/` and regenerate, do not edit them by hand.
