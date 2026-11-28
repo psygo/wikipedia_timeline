@@ -46,6 +46,7 @@ compared with ordinary headings, paragraphs and lists around it.</p>
 <li><a href="#Timeline_sections"><span class="tocnumber">3.6</span> <span class="toctext">Timeline sections</span></a></li>
 <li><a href="#Players_programs_organisations_parallel_timelines"><span class="tocnumber">3.7</span> <span class="toctext">Players, programs, organisations: parallel timelines</span></a></li>
 <li><a href="#Parallel_and_grouped_timelines"><span class="tocnumber">3.8</span> <span class="toctext">Parallel and grouped timelines</span></a></li>
+<li><a href="#Date_ranges_the_Gantt_view"><span class="tocnumber">3.9</span> <span class="toctext">Date ranges: the Gantt view</span></a></li>
 </ul>
 <li><a href="#See_also"><span class="tocnumber">4</span> <span class="toctext">See also</span></a></li>
 <li><a href="#References"><span class="tocnumber">5</span> <span class="toctext">References</span></a></li>
@@ -68,6 +69,7 @@ references, and its spread to Korea and Japan.</p>
 	<timeline-rail for="ex1" label="Timeline" default></timeline-rail>
 	<outline-list for="ex1" label="List"></outline-list>
 	<outline-table for="ex1" label="Table"></outline-table>
+	<outline-gantt for="ex1" label="Gantt"></outline-gantt>
 </view-switcher>
 
 <h2 id="Modern_play">Modern play</h2>
@@ -95,6 +97,7 @@ is narrow. Demo content; check dates before reuse.</p>
 	<timeline-rail for="ex2" label="Timeline" default></timeline-rail>
 	<outline-list for="ex2" label="List"></outline-list>
 	<outline-table for="ex2" label="Table"></outline-table>
+	<outline-gantt for="ex2" label="Gantt"></outline-gantt>
 </view-switcher>
 
 <h3 id="Nested_timelines">Nested timelines</h3>
@@ -114,6 +117,7 @@ is narrow. Demo content; check dates before reuse.</p>
 	<timeline-rail for="ex3" label="Timeline" default></timeline-rail>
 	<outline-list for="ex3" label="List"></outline-list>
 	<outline-table for="ex3" label="Table"></outline-table>
+	<outline-gantt for="ex3" label="Gantt"></outline-gantt>
 </view-switcher>
 
 <h3 id="Examples_from_real_articles">Examples from real articles</h3>
@@ -145,6 +149,7 @@ CC BY-SA 4.0; references left out.</p>
 	<timeline-rail for="ex4" label="Timeline" default></timeline-rail>
 	<outline-list for="ex4" label="List"></outline-list>
 	<outline-table for="ex4" label="Table"></outline-table>
+	<outline-gantt for="ex4" label="Gantt"></outline-gantt>
 </view-switcher>
 <h3 id="Collapsible_items">Collapsible items</h3>
 <p>Every item is collapsible: click a dot or its date to hide that item; its title then joins the date row after a pipe.
@@ -160,6 +165,7 @@ Double-click any dot to collapse or expand the whole timeline. Here two items st
 	<timeline-rail for="ex5" label="Timeline" default></timeline-rail>
 	<outline-list for="ex5" label="List"></outline-list>
 	<outline-table for="ex5" label="Table"></outline-table>
+	<outline-gantt for="ex5" label="Gantt"></outline-gantt>
 </view-switcher>
 
 <h3 id="Items_without_a_title">Items without a title</h3>
@@ -173,6 +179,7 @@ Double-click any dot to collapse or expand the whole timeline. Here two items st
 	<timeline-rail for="ex6" label="Timeline" default></timeline-rail>
 	<outline-list for="ex6" label="List"></outline-list>
 	<outline-table for="ex6" label="Table"></outline-table>
+	<outline-gantt for="ex6" label="Gantt"></outline-gantt>
 </view-switcher>
 
 <h3 id="Timeline_sections">Timeline sections</h3>
@@ -205,6 +212,7 @@ an image (<code>text=</code>, <code>image=</code>), shown beside the red dot. De
 	<timeline-rail for="ex7" label="Timeline" default></timeline-rail>
 	<outline-list for="ex7" label="List"></outline-list>
 	<outline-table for="ex7" label="Table"></outline-table>
+	<outline-gantt for="ex7" label="Gantt"></outline-gantt>
 </view-switcher>
 
 <h3 id="Players_programs_organisations_parallel_timelines">Players, programs, organisations: parallel timelines</h3>
@@ -235,6 +243,7 @@ before reuse.</p>
 	<timeline-rail for="ex8" label="Timeline" default></timeline-rail>
 	<outline-list for="ex8" label="List"></outline-list>
 	<outline-table for="ex8" label="Table"></outline-table>
+	<outline-gantt for="ex8" label="Gantt"></outline-gantt>
 </view-switcher>
 
 <h3 id="Parallel_and_grouped_timelines">Parallel and grouped timelines</h3>
@@ -274,6 +283,34 @@ viewer to see it switch.</p>
 	<timeline-rail for="ex9" grouped label="Timeline" default></timeline-rail>
 	<outline-list for="ex9" label="List"></outline-list>
 	<outline-table for="ex9" label="Table"></outline-table>
+	<outline-gantt for="ex9" label="Gantt"></outline-gantt>
+</view-switcher>
+
+<h3 id="Date_ranges_the_Gantt_view">Date ranges: the Gantt view</h3>
+<p>Items with a date range are bars on one shared time scale, and a single year is a dot. The Gantt view is
+another view of the same data: pick it in the View menu.</p>
+
+<timeline-data id="ex10">
+	<timeline-section title="Ancient">
+		<timeline-item date="3000 BC – 500 BC" title="Egyptian">Hieroglyphic numerals and unit fractions.</timeline-item>
+		<timeline-item date="1900 BC – 539 BC" title="Babylonian">A base-60 place-value system.</timeline-item>
+		<timeline-item date="800 BC – 146 BC" title="Greek">Deductive proof and geometry.</timeline-item>
+	</timeline-section>
+	<timeline-section title="Classical and medieval">
+		<timeline-item date="300 BC – 1200" title="Indian">Zero and the decimal place-value system.</timeline-item>
+		<timeline-item date="250 – 900" title="Maya">A base-20 system with a zero.</timeline-item>
+		<timeline-item date="1202" title="Liber Abaci">Brings Hindu–Arabic numerals to Europe.</timeline-item>
+	</timeline-section>
+	<timeline-section title="Modern">
+		<timeline-item date="1637" title="Géométrie">Descartes joins algebra and geometry.</timeline-item>
+		<timeline-item date="1950 – present" title="Computing">Computers in mathematics.</timeline-item>
+	</timeline-section>
+</timeline-data>
+<view-switcher>
+	<outline-gantt for="ex10" label="Gantt" default></outline-gantt>
+	<timeline-rail for="ex10" label="Timeline"></timeline-rail>
+	<outline-list for="ex10" label="List"></outline-list>
+	<outline-table for="ex10" label="Table"></outline-table>
 </view-switcher>
 
 <h2 id="See_also">See also</h2>
