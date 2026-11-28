@@ -46,7 +46,8 @@ function readNodes(children: ReactNode): ViewNode[] {
         events: (p.events ?? []).map((e) => event(e)), children: readNodes(p.sub) });
     } else if (c.type === TimelineSection) {
       const p = c.props as TimelineSectionProps;
-      out.push({ kind: 'section', id: p.id, ...event({ ...p, title: p.title, text: p.intro ?? p.text }),
+      out.push({ kind: 'section', id: p.id, // the children of a section are its items, not its introduction
+        ...event({ ...p, children: undefined, title: p.title, text: p.intro ?? p.text }),
         events: [], children: readNodes(p.children) });
     }
   }
