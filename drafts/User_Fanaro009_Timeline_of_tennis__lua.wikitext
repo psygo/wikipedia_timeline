@@ -1,0 +1,113 @@
+{{User sandbox}}
+<!-- Draft timeline of tennis. The events are a condensed rewrite of [[History of tennis]] (CC BY-SA 4.0): see that article's history for attribution. -->
+{{Short description|Timeline of the history of tennis}}
+
+This is a timeline of the '''[[history of tennis]]''', from the French ''[[jeu de paume]]'' of the 12th century to the Open Era. The text and the sources are adapted from [[History of tennis]]. Pick another view with the button at the top right of the timeline.
+
+==Timeline==
+{{#invoke:ViewSwitcher|switch |views=*Timeline=TimelineRail.outline; List=OutlineList.list; Table=OutlineTable.table
+|id=tennis
+|text=
+!!== Origins ==
+Before the racket, a game played with the hand, in France.
+!!* 12th century ;; Jeu de paume ;; Most historians believe tennis began in northern France. The ball is struck with the palm of the hand, hence the name [[jeu de paume]], "game of the palm". At first it is played with a bare hand, later with a glove, and may have been played in monastery cloisters, although the courts look more like medieval courtyards and streets.<ref name=":0">{{cite book|last=Gillmeister|first=Heiner|title=Tennis: A Cultural History|year=1998|publisher=New York University Press|location=Washington Square, N.Y.|isbn=0-8147-3121-X|page=[https://archive.org/details/tennisculturalhi0000gill/page/117 117]|url=https://archive.org/details/tennisculturalhi0000gill/page/117}}</ref>
+!!* Mid-14th century ;; The word "tennis" ;; The word enters English from the Anglo-Norman <i>tenez</i>, "hold!" or "receive!", the call of the server to his opponent. Its first appearance in English literature is in [[John Gower]]'s poem "In Praise of Peace", dedicated to [[Henry IV of England|Henry IV]] (1400).<ref name="tn1">{{cite web|url=http://www.etymonline.com/index.php?term=tennis|title=tennis – Origin and history of tennis by Online Etymology Dictionary|website=Etymonline.com|access-date=8 October 2017}}</ref>
+!![[File:Real-tennis-rackets-balls.jpg|thumb|220px|Real tennis racquets and balls, at the [[Falkland Palace Royal Tennis Club]].]]
+!!* c. 1500 ;; Tennis in literature ;; A tennis ball is one of the three gifts of the shepherds to the newborn Christ in <i>[[The Second Shepherds' Play]]</i>, and in <i>[[The Turke and Gowin]]</i> Sir Gawain plays tennis against 17 giants.
+!!* 1437 ;; The death of James I of Scotland ;; At the [[Blackfriars, Perth|Blackfriars]] in Perth, tennis indirectly kills [[James I of Scotland|King James I]]: the drain through which he hoped to escape assassins had been blocked to stop tennis balls from being lost.<ref name="Morgan">{{cite journal|author=Roger Morgan|title=The silver ball of rattray: a note on an early form of tennis|journal=The International Journal of the History of Sport|volume=8|issue=3|date=1991}}</ref>
+!![[File:Henry VIII after Holbein.jpg|thumb|220px|[[Henry VIII of England|Henry VIII]], after [[Hans Holbein the Younger|Holbein]].]]
+!![[File:Royal Tennis Court, Hampton Court Palace - geograph.org.uk - 1107628.jpg|thumb|220px|The [[Royal Tennis Court, Hampton Court|Royal Tennis Court]] at Hampton Court Palace.]]
+!!* 1509–1547 ;; Henry VIII ;; Royal interest in the game in England began with [[Henry V of England|Henry V]] (1413–22), but [[Henry VIII of England|Henry VIII]] made the biggest impact. In 1530 he plays with gusto on the court he has built at [[Hampton Court Palace|Hampton Court]]. It is believed that [[Anne Boleyn]] was watching a game of real tennis when she was arrested.
+!!* 1515–1559 ;; French royal players ;; [[Francis I of France]] (1515–47) builds courts and encourages play among courtiers and commoners; his successor [[Henry II of France|Henry II]] (1547–59) is also an excellent player. By the 16th century the glove has become a racquet, the game has moved to an enclosed court and the rules have stabilised: real tennis.
+!!* 1555 ;; The first book about tennis ;; The Italian priest Antonio Scaino da Salò writes <i>Trattato del Giuoco della Palla</i>, the first known book about tennis.
+!!* 1571 ;; The first professional "tour" ;; [[Charles IX of France|King Charles IX]] grants a constitution to the Corporation of Tennis Professionals, with three levels: apprentice, associate and master.<ref name="tn2">''The Encyclopedia of Tennisp''. 17</ref>
+!!* 1599 ;; First rules; Shakespeare ;; A professional named Forbet writes and publishes the first codification of the rules. The same year, in [[William Shakespeare]]'s <i>[[Henry V (play)|Henry V]]</i>, a basket of "tennis balles" is given to the king in mockery of his youth.<ref name="tn2" />
+!!* 1752–1753 ;; The Death of Hyacinth ;; Giambattista Tiepolo paints <i>The Death of Hyacinth</i>, one of the earliest paintings to feature tennis (a strung racquet and three balls). It was commissioned by a German count who was an avid tennis player.
+!![[File:Jacques Louis David - Le serment du Jeu de Paume - Google Art Project cropped.jpg|thumb|220px|<i>[[Tennis Court Oath|The Tennis Court Oath]]</i>, by [[Jacques-Louis David]].]]
+!!* 20 June 1789 ;; The Tennis Court Oath ;; Locked out of a meeting of the Estates-General, members of the Third Estate convene at a real tennis court near [[Palace of Versailles|Versailles]] and sign a pledge, a decisive early step of the [[French Revolution]]. The Revolution also leads to many real tennis courts in France being decommissioned.<ref name="tn3">{{Cite news |last1=Hill |first1=James |date=2023-06-03 |title=The Exclusive, Elusive World of Real Tennis |work=The New York Times |url=https://www.nytimes.com/2023/06/03/sports/tennis/french-open-real-court.html |archive-url=https://web.archive.org/web/20230604090605/https://www.nytimes.com/2023/06/03/sports/tennis/french-open-real-court.html |archive-date=2023-06-04 |access-date=2026-01-14 |language=en}}</ref><ref name="tn4">{{Cite web |title=Timeline |url=https://rt42.org/timeline/ |access-date=2026-01-14 |website=RT42 |language=en-US}}</ref>
+!!== Lawn tennis ==
+Two separate inventions, in England.
+!!* 1767 ;; Field tennis ;; The lawyer and memoirist [[William Hickey (memoirist)|William Hickey]] recalls a club that met at the Red House in Battersea fields and played "an invention of our own", called field tennis, on a field kept "as smooth as a bowling green".<ref name="tn5">Quennell, Peter, ed. ''The Prodigal Rake: the Memoirs of William Hickey'' (1962) p.58.</ref>
+!![[File:Tennis birthplace Edgbaston.jpg|thumb|220px|Augurio Perera's house in Edgbaston, where he and Harry Gem first played lawn tennis.]]
+!!* 1859–1865 ;; Gem and Perera in Edgbaston ;; In Birmingham, the solicitor [[Harry Gem]] and the Spanish merchant [[Augurio Perera]] combine elements of racquets and a [[ball of wind]] and play on a [[croquet]] lawn in Edgbaston.<ref name="countrylife">
+Tyzack, Anna, [http://www.countrylife.co.uk/news/culture/article/79487/The_True_Home_of_Tennis.html The True Home of Tennis] ''Country Life'', 22 June 2005</ref><ref name="civic">
+[http://www.birminghamcivicsociety.org.uk/lawntennis.htm Lawn Tennis and Major T. H. Gem] {{webarchive |url=https://web.archive.org/web/20080209134422/http://www.birminghamcivicsociety.org.uk/lawntennis.htm |date=9 February 2008 }} Birmingham Civic Society</ref>
+!!* 1872 ;; Rules of real tennis; Leamington ;; The [[Marylebone Cricket Club]]'s 1872 Rules of Real Tennis are regarded as the most authoritative. Gem and Perera move to [[Leamington Spa]].
+!![[File:Lawn Tennis Court 1874.jpg|thumb|220px|Wingfield's lawn tennis court, 1874.]]
+!!* December 1873 ;; Wingfield's hourglass court ;; Major [[Walter Clopton Wingfield]] designs an hourglass-shaped court in order to obtain a patent on it; the rectangular court was already in use and could not be patented. A temporary patent follows in February 1874.
+!![[File:Lawn Tennis rule book cover, 1874.jpg|thumb|220px|The cover of the first edition of Wingfield's book, February 1874.]]
+!!* 1874 ;; Sphairistikè, and the first club ;; Wingfield markets a boxed set with all the equipment, and his eight-page rule book <i>Sphairistike or Lawn Tennis</i> (copyrighted, not patented) spreads the game. In Leamington, Gem, Perera and two doctors from the Warneford Hospital found the world's first tennis club. Lawn tennis is also played in the United States on a grass court at Nahant, Massachusetts.<ref name="Feb23">{{cite web |url=http://www.brainyhistory.com/events/1874/february_23_1874_58421.html |title=23 February 1874 in History |access-date=2007-05-29}}</ref><ref name="tn6">{{cite web |url=http://scholarworks.umass.edu/cgi/viewcontent.cgi?article=1004&context=umpress_wtg |title=When the Girls Came Out to Play: The Birth of American Sportswear |access-date=2007-05-29}}</ref><ref name="USCL">
+[http://www.sc.edu/library/spcoll/hist/tennis/lawn.html The Beginnings Of Lawn Tennis] – University of South Carolina Libraries</ref>
+!![[File:Ett sällskap med både kvinnor och män i sommarkläder framför en byggnad. Några spelar tennis, dubbel, medan andra är åskådare. NMA.0094374.jpg|thumb|220px|Amateur tennis match in Sweden, 1892.]]
+!!* 1875 ;; The MCC Laws of Lawn Tennis ;; After an open meeting at Lord's in March, the Marylebone Cricket Club publishes the <i>Laws of Lawn Tennis</i> in May. Lawn tennis has by now virtually supplanted [[croquet]] and [[badminton]] as an outdoor game for men and women.<ref name="tn7">{{Cite web |last=Harris |first=Ian Louis |date=2025-09-26 |title=1875 And All That |url=https://ianlouisharris.com/2025/09/26/1875-and-all-that/ |access-date=2026-01-14 |website=Ian Louis Harris |language=en-GB}}</ref>
+!!== Amateur era ==
+Tournaments, federations and cups before 1968.
+!![[File:Centre Court.jpg|thumb|220px|Players on Wimbledon's [[Centre Court]], 2008.]]
+!!* 1877 ;; Wimbledon ;; The [[All England Lawn Tennis and Croquet Club]] founds [[The Championships, Wimbledon|The Championships]] to raise money for the club. 22 men take part, and the winner receives a Silver Gilt Cup. The tournament is held on grass at Worple Road.<ref name="History">{{cite web|url=http://www.itftennis.com/abouttheitf/worldwide/history.asp|title=History of Tennis|publisher=[[International Tennis Federation]]|access-date=2008-07-28}}</ref>
+!!* 1881 ;; U.S. National Championship ;; On 21 May the United States National Lawn Tennis Association (now the [[United States Tennis Association]]) is formed to standardise the rules. The men's singles championship, now the [[US Open (tennis)|US Open]], is first held in Newport, Rhode Island; the first American national tournament had been played in 1880 at Staten Island.
+!!* 1884–1887 ;; Women at the Majors ;; Wimbledon adds the Ladies' Singles and Gentlemen's Doubles in 1884 (Ladies' and Mixed Doubles follow in 1913). The U.S. National Women's Singles Championships are first held in 1887, in Philadelphia.<ref name="tn8">{{cite web|url=http://www.wimbledon.org/en_GB/about/history/rolls/index.html |title=Roll of Honour |publisher=wimbledon.org |access-date=2010-11-12 |archive-url=https://web.archive.org/web/20101209063108/http://www.wimbledon.org/en_GB/about/history/rolls/index.html |archive-date=2010-12-09 }}</ref>
+!!* 1891 ;; French Championships ;; The [[French Open (tennis)|French Open]] begins as the Championnat de France, on clay. It is not recognised as a Major until it opens to all nationalities in 1925.
+!![[File:1896 Olympic tennis.jpg|thumb|220px|1896 Summer Olympics men's singles final.]]
+!![[File:BASA-3K-7-422-11-1896 Summer Olympics.jpg|thumb|220px|Tennis doubles final at the 1896 Olympic Games.]]
+!!* 1896 ;; Tennis at the Olympics ;; Tennis is part of the 1896 Summer Olympics. It leaves the Games after 1924 and returns, 60 years later, as a demonstration event in 1984 and a full medal sport in Seoul in 1988.
+!![[File:Dwight Davis cropped.png|thumb|220px|[[Dwight F. Davis]] with the [[Davis Cup]].]]
+!!* 1900 ;; The Davis Cup ;; In 1898 [[Dwight F. Davis]] of the Harvard tennis team designs a tournament format to challenge the British. The first match, United States against Great Britain, is played in Boston in 1900; the Americans win the first three matches. By 1905 the tournament includes Belgium, Austria, France and Australasia.<ref name="maker">{{cite web|url=http://www.daviscup.com/en/history/davis-cup-history.aspx|title=Davis Cup History|publisher=daviscup.com|access-date=2010-12-05}}</ref>
+!!* 1905 ;; Australasian Championships ;; The [[Australian Open]] is first played, as the Australasian Championships (Australia and New Zealand), on grass. It becomes a Major in 1924.
+!!* 1913 ;; The ILTF ;; Twelve national associations agree in Paris to form the International Lawn Tennis Federation, renamed the [[International Tennis Federation]] in 1977. The rules it promulgates in 1924 have remained remarkably stable; the one major change is the tie-break, designed by [[Jimmy Van Alen|James Van Alen]].<ref name="itfhistory">[http://www.itftennis.com/abouttheitf/abouttheitf/history.asp History of The Davis Cup]. Retrieved 2007-09-10.</ref>
+!!* 1923 ;; The Wightman Cup ;; [[Hazel Hotchkiss Wightman]], whose 1919 proposal for a women's team competition had been turned down, donates a trophy for an annual match between the United States and Great Britain: the [[Wightman Cup]].<ref name="tn9">{{cite web |url=http://www.fedcup.com/en/organisation/fed-cup-history.aspx |title=Fed Cup History |publisher=[[International Tennis Federation]] (ITF) |access-date=27 May 2015 |archive-date=26 August 2020 |archive-url=https://web.archive.org/web/20200826073908/https://www.fedcup.com/en/organisation/fed-cup-history.aspx }}</ref>
+!!* 1924–1928 ;; The Four Majors ;; The Australian, French, US and Wimbledon tournaments become the four Majors, designated by the ILTF from the mid-1920s (the French Open opens to all in 1925). Winning all four in one year is the Calendar [[Grand Slam (tennis)|Grand Slam]]. In 1928 the French tournament is named after the [[Stade Roland Garros]].<ref name="TS1">{{cite web |url=http://www.tennisserver.com/lines/lines_99_10_31.html |title=Suzanne Lenglen and the First Pro Tour |access-date=2007-05-29}}</ref><ref name="AUSslam">[http://www.australianopen.com/en_AU/info/grandslam/index.html Grand Slam] – Australian Open</ref>
+!![[File:Suzanne lenglen 1920.jpg|thumb|220px|[[Suzanne Lenglen]], 1920.]]
+!!* 1926 ;; The first professional tour ;; The promoter [[C. C. Pyle]] organises the first professional tour, with American and French players playing exhibition matches to paying audiences. [[Suzanne Lenglen]] accepts $50,000 for a series against [[Mary K. Browne]]. Players who turn professional cannot compete in the major amateur tournaments.<ref name="TS1" /><ref name="histpro2">{{cite web |url=http://www.tennisserver.com/lines/lines_01_03_01.html |title=History of the Pro Tennis Wars Chapter 2, part 1 1927–1928 |access-date=2007-05-29}}</ref>
+!!* 1927–1934 ;; The Pro Championships ;; The [[U.S. Pro Tennis Championships]] begin in 1927, the [[French Pro Championship]] in 1930 and the [[Wembley Championship]] in 1934: the Grand Slams of the professional game.
+!!* 1930s ;; Miniten ;; A tennis-like game, [[Miniten]], is developed within the naturist movement, played with a wooden bat on a smaller court.
+!!* 1941–1958 ;; Women professionals again ;; [[Alice Marble]] headlines a tour in 1941; [[Pauline Betz]] and [[Sarah Palfrey Cooke]] play exhibition matches in 1947; and [[Althea Gibson]] turns professional in 1958.
+!!* 1954 ;; International Tennis Hall of Fame ;; [[Jimmy Van Alen|James Van Alen]] founds the [[International Tennis Hall of Fame]], a non-profit museum in Newport, Rhode Island.<ref name="tn10">{{cite web |url=http://www.tennisfame.com/tennisfame.aspx?pgID=866 |title=International Tennis Hall of Fame Information |access-date=2007-05-29 |archive-url = https://web.archive.org/web/20070518085009/http://www.tennisfame.com/tennisfame.aspx?pgID=866 |archive-date = 18 May 2007}}</ref>
+!!* 1963 ;; The Federation Cup ;; The first Federation Cup, a Davis Cup-style competition for national women's teams, is played with 16 countries over one week, as part of the ITF's 50th anniversary. In 1995 it becomes the Fed Cup.
+!!== Open Era ==
+From 1968, professionals and amateurs play the same tournaments.
+!!* April 1968 ;; The Open Era begins ;; Grand Slam tournaments agree to open their events to professional players. The first open event is the British Hard Court Championships at Bournemouth in April; the first open Grand Slam is the French Open in May. Both are won by [[Ken Rosewall]].<ref name="tn11">{{cite web|title=Open tennis accepted for Wimbledon|url=https://www.espn.com/classic/s/moment001214tennis.html|website=[[ESPN]]|publisher=ESPN|date=14 December 1967}}</ref>
+!![[File:Top Tennis Toernooi 1969 in Amsterdam Rod Laver , aktie, Bestanddeelnr 922-4468.jpg|thumb|220px|[[Rod Laver]], 1969.]]
+!!* 1968–1969 ;; NTL and WCT ;; Most of the best players are under contract to two promoters: the [[National Tennis League]] (with [[Rod Laver]], Rosewall and others) and [[World Championship Tennis]] (the "[[Handsome Eight]]"). Their boycotts of Grand Slam events mark the first years of the era.
+!!* 1970 ;; The Grand Prix circuit ;; [[Jack Kramer]] devises the [[Grand Prix tennis circuit]]: a series of tournaments with a bonus pool split by a cumulative point system. Twenty-seven tournaments are played in its first year.
+!!* 1970–1973 ;; Women's tour ;; When the promoter of the Pacific Southwest Championships offers women $7,500 against the men's $50,000, [[Billie Jean King]] and [[Rosie Casals]] urge a boycott. [[Gladys Heldman]] answers with a separate women's tour sponsored by Virginia Slims, and in 1973 the US Open is the first Major to offer equal prize money.
+!!* 1972 ;; The ATP is formed ;; At the US Open in September, the players agree to form a syndicate to protect themselves from promoters and associations: the [[Association of Tennis Professionals]].
+!!* 1973 ;; Wimbledon boycott, Battle of the Sexes, WTA ;; After the ILTF bans [[Nikola Pilić]] from Wimbledon, 81 of 84 fellow ATP members boycott the tournament. In September [[Billie Jean King]] beats [[Bobby Riggs]] in the [[Battle of the Sexes (tennis)|Battle of the Sexes]]. The [[Women's Tennis Association]] is formed.
+!![[File:USTA Billie Jean King National Tennis Center (48613535076).jpg|thumb|220px|The [[USTA Billie Jean King National Tennis Center]].]]
+!!* 1978 ;; Circuits merge; Flushing Meadows ;; The Grand Prix and WCT circuits merge. The US Open moves to a public park, the National Tennis Center at [[Flushing Meadows–Corona Park|Flushing Meadows]], accessible to anyone who buys a ticket.
+!!* 1990 ;; The ATP Tour ;; The Association of Tennis Professionals, led by [[Hamilton Jordan]], replaces the Men's Tennis Council as governing body and establishes the [[ATP Tour]], with nine top events: from 1996 the "Super Nine", renamed the Masters Series in 2000 and the [[ATP World Tour Masters 1000|Masters 1000]] in 2009.
+!!* 1999 ;; 130 nations ;; On the Davis Cup's 100th anniversary, 130 nations compete. Open Era revenues from television rights and the global circuit help tennis shed its upper-class, Anglophone image.<ref name="itfhistory" />
+!!== Year-end No. 1 (men) ==
+As listed in History of tennis.
+!!* 1968–1970 ;; Rod Laver
+!!* 1971 ;; Ken Rosewall
+!!* 1972 ;; Ilie Năstase
+!!* 1973 ;; Tom Okker
+!!* 1974 ;; Björn Borg
+!!* 1975 ;; Arthur Ashe
+!!* 1976 ;; Jimmy Connors
+!!* 1977 ;; Guillermo Vilas
+!!* 1978–1979 ;; Björn Borg
+!!* 1980 ;; John McEnroe
+!!* 1981–1986 ;; Ivan Lendl
+!!* 1990–1991 ;; Stefan Edberg
+!!* 1992–1995 ;; Pete Sampras
+!!* 1996 ;; Goran Ivanišević
+!!* 1997 ;; Patrick Rafter
+!!* 1998 ;; Marcelo Ríos
+!!* 1999 ;; Andre Agassi
+!!* 2000 ;; Marat Safin
+!!* 2001–2002 ;; Lleyton Hewitt
+!![[File:Roger Federer 2.jpg|thumb|220px|[[Roger Federer]]. The article names him a dominant player of the early 21st century.]]
+!!* 2003–2006 ;; Roger Federer
+!!* 2007–2008 ;; Rafael Nadal
+!!* 2009 ;; Novak Djoković
+!!* 2010 ;; Rafael Nadal
+}}
+
+==See also==
+* [[History of tennis]]
+* [[Real tennis]]
+* [[Tennis]]
+
+==References==
+{{reflist}}
