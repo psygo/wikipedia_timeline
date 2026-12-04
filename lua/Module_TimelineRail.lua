@@ -61,11 +61,12 @@ end
 
 -- The framed picture is as wide as the picture (3 px padding and a 1 px border on each side), so a longer caption wraps
 -- inside the box instead of widening it. Only known when the size is given in pixels.
--- A diagram (the Goban viewer) has 1 px more on each side than its board, which the stylesheet takes off again
--- (margin: 0 -1px), so its box is 2 px narrower than the width the template was given.
+-- A diagram (the Goban viewer) is as wide as its board plus 2 px, 1 px of which the stylesheet takes off each
+-- side again (margin: 0 -1px): its box is as narrow as that allows (min-content), so a longer caption wraps.
 local function boxStyle( size, diagram )
+	if diagram then return ' style="width:min-content"' end
 	local n = size and tostring( size ):match( '^(%d+)px$' )
-	return n and ( ' style="width:' .. ( tonumber( n ) + ( diagram and 6 or 8 ) ) .. 'px"' ) or ''
+	return n and ( ' style="width:' .. ( tonumber( n ) + 8 ) .. 'px"' ) or ''
 end
 
 -- ev: { title, text, image, imagesize, imagealt, caption }
