@@ -18,3 +18,9 @@ importScript( 'User:Fanaro009/Timeline-toolbar.js' );
 
 // Double-click a dot to collapse or expand a whole timeline.
 importScript( 'User:Fanaro009/Timeline-collapse-all.js' );
+mw.loader.load( '/w/index.php?title=User:Fanaro009/GobanViewer.js&action=raw&ctype=text/javascript' );
+mw.loader.load( '/w/index.php?title=User:Fanaro009/BoardKeys.js&action=raw&ctype=text/javascript' );
+mw.loader.load( '/w/index.php?title=User:Fanaro009/BoardAnimate.js&action=raw&ctype=text/javascript' );
+mw.loader.load( '/w/index.php?title=User:Fanaro009/BoardDrag.js&action=raw&ctype=text/javascript' );
+mw.loader.load( '/w/index.php?title=User:Fanaro009/BoardResize.js&action=raw&ctype=text/javascript' );
+mw.loader.load( '/w/index.php?title=User:Fanaro009/MahjongPlay.js&action=raw&ctype=text/javascript' );
