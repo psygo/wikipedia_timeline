@@ -175,6 +175,12 @@
 	text-align: center;
 }
 
+/* A diagram (the Goban viewer) in the box: no space above and below it but the box's own padding, and its
+   1 px of room on each side outside the board is taken off (the module makes the box 2 px narrower). */
+.wt-timeline__image > .gbv {
+	margin: 0 -1px 3px;
+}
+
 .wt-timeline__image img {
 	display: block;
 	max-width: 100%;

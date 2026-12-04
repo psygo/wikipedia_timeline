@@ -61,9 +61,11 @@ end
 
 -- The framed picture is as wide as the picture (3 px padding and a 1 px border on each side), so a longer caption wraps
 -- inside the box instead of widening it. Only known when the size is given in pixels.
-local function boxStyle( size )
+-- A diagram (the Goban viewer) has 1 px more on each side than its board, which the stylesheet takes off again
+-- (margin: 0 -1px), so its box is 2 px narrower than the width the template was given.
+local function boxStyle( size, diagram )
 	local n = size and tostring( size ):match( '^(%d+)px$' )
-	return n and ( ' style="width:' .. ( tonumber( n ) + 8 ) .. 'px"' ) or ''
+	return n and ( ' style="width:' .. ( tonumber( n ) + ( diagram and 6 or 8 ) ) .. 'px"' ) or ''
 end
 
 -- ev: { title, text, image, imagesize, imagealt, caption }
@@ -77,11 +79,11 @@ local function renderEvent( ev, hideTitle )
 		-- several pictures: one row of framed pictures that wraps when there is no more room
 		out[ #out + 1 ] = '<div class="wt-timeline__images">'
 		for _, f in ipairs( ev.images ) do
-			out[ #out + 1 ] = '<span class="wt-timeline__image"' .. boxStyle( f[ 3 ] ) .. '>' .. ( f[ 4 ] or ( '[[File:' .. f[ 1 ] .. '|' .. ( f[ 3 ] or '100x100px' ) .. '|alt=]]' ) ) .. ( f[ 2 ] and ( '<span class="wt-timeline__caption">' .. f[ 2 ] .. '</span>' ) or '' ) .. '</span>'
+			out[ #out + 1 ] = '<span class="wt-timeline__image"' .. boxStyle( f[ 3 ], f[ 4 ] ) .. '>' .. ( f[ 4 ] or ( '[[File:' .. f[ 1 ] .. '|' .. ( f[ 3 ] or '100x100px' ) .. '|alt=]]' ) ) .. ( f[ 2 ] and ( '<span class="wt-timeline__caption">' .. f[ 2 ] .. '</span>' ) or '' ) .. '</span>'
 		end
 		out[ #out + 1 ] = '</div>'
 	elseif ev.image then
-		out[ #out + 1 ] = '<span class="wt-timeline__image"' .. boxStyle( ev.imagesize ) .. '>'
+		out[ #out + 1 ] = '<span class="wt-timeline__image"' .. boxStyle( ev.imagesize, ev.diagram ) .. '>'
 			.. ( ev.diagram or ( '[[File:' .. ev.image .. '|' .. ( ev.imagesize or '100x100px' ) .. '|alt=' .. ( ev.imagealt or '' ) .. ']]' ) )
 		if ev.caption then out[ #out + 1 ] = '<span class="wt-timeline__caption">' .. ev.caption .. '</span>' end
 		out[ #out + 1 ] = '</span>'
