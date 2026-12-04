@@ -61,10 +61,7 @@ end
 
 -- The framed picture is as wide as the picture (3 px padding and a 1 px border on each side), so a longer caption wraps
 -- inside the box instead of widening it. Only known when the size is given in pixels.
--- A diagram (the Goban viewer) is as wide as its board plus 2 px, 1 px of which the stylesheet takes off each
--- side again (margin: 0 -1px): its box is as narrow as that allows (min-content), so a longer caption wraps.
-local function boxStyle( size, diagram )
-	if diagram then return ' style="width:min-content"' end
+local function boxStyle( size )
 	local n = size and tostring( size ):match( '^(%d+)px$' )
 	return n and ( ' style="width:' .. ( tonumber( n ) + 8 ) .. 'px"' ) or ''
 end
@@ -80,12 +77,14 @@ local function renderEvent( ev, hideTitle )
 		-- several pictures: one row of framed pictures that wraps when there is no more room
 		out[ #out + 1 ] = '<div class="wt-timeline__images">'
 		for _, f in ipairs( ev.images ) do
-			out[ #out + 1 ] = '<span class="wt-timeline__image"' .. boxStyle( f[ 3 ], f[ 4 ] ) .. '>' .. ( f[ 4 ] or ( '[[File:' .. f[ 1 ] .. '|' .. ( f[ 3 ] or '100x100px' ) .. '|alt=]]' ) ) .. ( f[ 2 ] and ( '<span class="wt-timeline__caption">' .. f[ 2 ] .. '</span>' ) or '' ) .. '</span>'
+			out[ #out + 1 ] = f[ 4 ] or '<span class="wt-timeline__image"' .. boxStyle( f[ 3 ] ) .. '>' .. ( ( '[[File:' .. f[ 1 ] .. '|' .. ( f[ 3 ] or '100x100px' ) .. '|alt=]]' ) ) .. ( f[ 2 ] and ( '<span class="wt-timeline__caption">' .. f[ 2 ] .. '</span>' ) or '' ) .. '</span>'
 		end
 		out[ #out + 1 ] = '</div>'
+	elseif ev.diagram then
+		out[ #out + 1 ] = ev.diagram -- a diagram draws its own frame and caption
 	elseif ev.image then
-		out[ #out + 1 ] = '<span class="wt-timeline__image"' .. boxStyle( ev.imagesize, ev.diagram ) .. '>'
-			.. ( ev.diagram or ( '[[File:' .. ev.image .. '|' .. ( ev.imagesize or '100x100px' ) .. '|alt=' .. ( ev.imagealt or '' ) .. ']]' ) )
+		out[ #out + 1 ] = '<span class="wt-timeline__image"' .. boxStyle( ev.imagesize ) .. '>'
+			.. '[[File:' .. ev.image .. '|' .. ( ev.imagesize or '100x100px' ) .. '|alt=' .. ( ev.imagealt or '' ) .. ']]'
 		if ev.caption then out[ #out + 1 ] = '<span class="wt-timeline__caption">' .. ev.caption .. '</span>' end
 		out[ #out + 1 ] = '</span>'
 	end
@@ -254,26 +253,21 @@ local function parseFile( line )
 	return name, caption, size
 end
 
--- A diagram line: !!{{Goban viewer |...|width=191px |caption=...}}. The template is drawn inside the same framed
--- box as a picture: its width= gives the width of the box, its caption= becomes the caption of the box (and is
--- taken out of the call, so that the template does not draw it a second time).
+-- A diagram line: !!<nowiki>{{Goban viewer |...|width=300px |caption=...}}</nowiki>. The template draws its own
+-- frame (frame=yes is added to the call), as wide as its board, with its caption inside: the viewer sizes the
+-- board from the room there is, so the frame hugs the board in a narrow column too.
 local function parseDiagram( line )
 	local parts = splitPipes( line:sub( 3, -3 ) )
-	local kept, caption, size = {}, nil, nil
+	local framed = false
 	for i, part in ipairs( parts ) do
-		local cap = i > 1 and part:match( '^%s*caption%s*=(.*)$' )
-		if cap then
-			caption = trim( cap ) or caption
-		else
-			size = size or ( i > 1 and part:match( '^%s*width%s*=%s*(%d+px)%s*$' ) ) or nil
-			kept[ #kept + 1 ] = part
-		end
+		if i > 1 and part:match( '^%s*frame%s*=' ) then framed = true end
 	end
-	local raw = '{{' .. table.concat( kept, '|' ) .. '}}'
+	if not framed then parts[ #parts + 1 ] = 'frame=yes' end
+	local raw = '{{' .. table.concat( parts, '|' ) .. '}}'
 	-- the text a module returns is not expanded again: the template is expanded here
 	local frame = mw.getCurrentFrame and mw.getCurrentFrame()
 	if frame and frame.preprocess then raw = frame:preprocess( raw ) end
-	return 'diagram', caption, size, raw
+	return 'diagram', nil, nil, raw
 end
 
 -- The template of a diagram line, or nil. MediaWiki expands a template written in the arguments of #invoke before

@@ -54,9 +54,8 @@ local function plainImage( ch )
 	if not ch.image then return '' end
 	local out = {}
 	for _, f in ipairs( ch.images or { { ch.image, ch.caption, ch.imagesize } } ) do
-		if f[ 4 ] then   -- a diagram: the template in a plain thumbnail box
-			out[ #out + 1 ] = '<div class="thumb tnone"><div class="thumbinner" style="width:min-content">'
-				.. f[ 4 ] .. ( f[ 2 ] and ( '<div class="thumbcaption">' .. f[ 2 ] .. '</div>' ) or '' ) .. '</div></div>'
+		if f[ 4 ] then   -- a diagram: the template, which draws its own frame and caption
+			out[ #out + 1 ] = f[ 4 ]
 		else
 			out[ #out + 1 ] = '[[File:' .. f[ 1 ] .. '|thumb|none|' .. ( f[ 3 ] or '220px' ) .. '|' .. ( f[ 2 ] or '' ) .. ']]'
 		end
