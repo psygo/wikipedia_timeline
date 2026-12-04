@@ -67,7 +67,7 @@ On a wide window the title goes in the date column, to the left of the rail, lik
 {{TimelineRail
 |{{TimelineRail/section |title=Early history
 |{{TimelineRail/item |date=1612 |title=The Go academy}}
-{{TimelineRail/section |title=Edo period
+{{TimelineRail/section |title=Edo period |id=ex1s
 |{{TimelineRail/item |id=ex1 |date=1846 |title=The Ear-Reddening Game}}
 }}
 }}
@@ -81,7 +81,7 @@ With text beside the dot:
 }}
 </syntaxhighlight>
 {{TimelineRail
-|{{TimelineRail/section |title=Edo period |text=Four centuries of state-sponsored Go.
+|{{TimelineRail/section |title=Edo period |id=ex2s |text=Four centuries of state-sponsored Go.
 |{{TimelineRail/item |id=ex2 |date=1612 |title=The Go academy}}
 }}
 }}
