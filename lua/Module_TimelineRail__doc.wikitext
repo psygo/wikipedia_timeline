@@ -78,20 +78,20 @@ An event can say how long the rail is around it, in px, with <code>[above=… be
 <syntaxhighlight lang="wikitext">
 {{#invoke:TimelineRail|outline |id=lengths1 |toc=no
 |text=
-!!*[below=150] '''1800–1850''' ;; Period A ;; A long period: the rail under it is 150 px long.
-!!** '''1810''' ;; First event inside A ;; Nested, so it sits in the space.
-!!** '''1835''' ;; Second event inside A ;; Also nested.
-!!*[above=50 below=30] '''1900''' ;; After a break ;; 50 px of blank space above, where the rail is cut, and 30 px of rail below.
-!!* '''1910''' ;; An event with no lengths ;; The usual gap.
+!!*[below=150] 1800–1850 ;; Period A ;; A long period: the rail under it is 150 px long.
+!!** 1810 ;; First event inside A ;; Nested, so it sits in the space.
+!!** 1835 ;; Second event inside A ;; Also nested.
+!!*[above=50 below=30] 1900 ;; After a break ;; 50 px of blank space above, where the rail is cut, and 30 px of rail below.
+!!* 1910 ;; An event with no lengths ;; The usual gap.
 }}
 </syntaxhighlight>
 {{#invoke:TimelineRail|outline |id=lengths2 |toc=no
 |text=
-!!*[below=150] '''1800–1850''' ;; Period A ;; A long period: the rail under it is 150 px long.
-!!** '''1810''' ;; First event inside A ;; Nested, so it sits in the space.
-!!** '''1835''' ;; Second event inside A ;; Also nested.
-!!*[above=50 below=30] '''1900''' ;; After a break ;; 50 px of blank space above, where the rail is cut, and 30 px of rail below.
-!!* '''1910''' ;; An event with no lengths ;; The usual gap.
+!!*[below=150] 1800–1850 ;; Period A ;; A long period: the rail under it is 150 px long.
+!!** 1810 ;; First event inside A ;; Nested, so it sits in the space.
+!!** 1835 ;; Second event inside A ;; Also nested.
+!!*[above=50 below=30] 1900 ;; After a break ;; 50 px of blank space above, where the rail is cut, and 30 px of rail below.
+!!* 1910 ;; An event with no lengths ;; The usual gap.
 }}
 
 == See also ==
