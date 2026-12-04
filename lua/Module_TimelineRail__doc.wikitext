@@ -5,11 +5,11 @@ Normally the module is used through the templates that call it:
 {| class="wikitable"
 ! Template !! Function !! What it makes
 |-
-| {{tl|TimelineRail}} || <code>rail</code> || a timeline; <code>|1=</code> holds items and sections; <code>|title=</code> makes it a column
+| {{tl|TimelineRail}} || <code>rail</code> || a timeline; <code>&#124;1=</code> holds items and sections; <code>&#124;title=</code> makes it a column
 |-
 | {{tl|TimelineRail/item}} || <code>item</code> || one dot: <code>date</code>, <code>title</code>, <code>text</code>, <code>image</code>, <code>caption</code>, <code>collapsed</code>, <code>collapsible=no</code>, <code>events</code>, <code>sub</code>, <code>id</code>, <code>last</code>
 |-
-| {{tl|TimelineRail/section}} || <code>section</code> || a titled, collapsible group, nestable; <code>title</code>, <code>text</code>, <code>image</code>, <code>collapsed</code>, <code>id</code>, and the content in <code>|1=</code>
+| {{tl|TimelineRail/section}} || <code>section</code> || a titled, collapsible group, nestable; <code>title</code>, <code>text</code>, <code>image</code>, <code>collapsed</code>, <code>id</code>, and the content in <code>&#124;1=</code>
 |-
 | {{tl|TimelineRail/event}} || <code>event</code> || one event, for an item with <code>events=</code>
 |-
