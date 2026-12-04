@@ -266,12 +266,16 @@ local function parseDiagram( line )
 			kept[ #kept + 1 ] = part
 		end
 	end
-	return 'diagram', caption, size, '{{' .. table.concat( kept, '|' ) .. '}}'
+	local raw = '{{' .. table.concat( kept, '|' ) .. '}}'
+	-- the text a module returns is not expanded again: the template is expanded here
+	local frame = mw.getCurrentFrame and mw.getCurrentFrame()
+	if frame and frame.preprocess then raw = frame:preprocess( raw ) end
+	return 'diagram', caption, size, raw
 end
 
 -- The template of a diagram line, or nil. MediaWiki expands a template written in the arguments of #invoke before
 -- the module sees them, so the call is written inside <nowiki> (a strip marker here, which mw.text.unstripNoWiki
--- turns back into the text); the module returns the call unexpanded and MediaWiki expands it then.
+-- turns back into the text); the module expands it with frame:preprocess.
 local function diagramCall( l )
 	local body = l:match( '^!!(.*)$' )
 	if not body then return nil end
