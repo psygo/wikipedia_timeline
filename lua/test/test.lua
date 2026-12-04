@@ -223,7 +223,7 @@ local rich = p.outline( mw.frame( {}, { text = "!!* '''c. 1651''': [[Huang Longs
 has( 'wikilink preserved', rich, '[[Huang Longshi|Huang]] is born.<ref name="a">x</ref>' )
 
 -- a diagram line: the template in the picture frame, its width= the box, its caption= the caption of the box
-local dia = p.outline( mw.frame( {}, { id = 'inv15', text = "!!{{Goban viewer|sgf=(;SZ[17]AB[oo])|move=end|width=191px|caption=A [[Tibet]]an board}}\n!!* '''1''' x\n" } ) )
+local dia = p.outline( mw.frame( {}, { id = 'inv15', text = "!!UNIQ--nowiki-1-QINU\n!!* '''1''' x\n" } ) )
 has( 'diagram: framed box of width + 8', dia, '<span class="wt-timeline__image" style="width:199px">{{Goban viewer|sgf=(;SZ[17]AB[oo])|move=end|width=191px}}<span class="wt-timeline__caption">A [[Tibet]]an board</span></span>' )
 check( 'diagram: no File link', not dia:find( '[[File:', 1, true ) )
 wellFormed( 'diagram', dia )

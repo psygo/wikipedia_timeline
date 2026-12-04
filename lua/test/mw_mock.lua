@@ -1,6 +1,12 @@
 -- Just enough of Scribunto's `mw` library to run Module:TimelineRail outside MediaWiki.
 mw = {
+	nowikis = { '{{Goban viewer|sgf=(;SZ[17]AB[oo])|move=end|width=191px|caption=A [[Tibet]]an board}}' },
 	text = {
+		-- strip markers as the tests write them: UNIQ--nowiki-N-QINU, N an index into mw.nowikis
+		unstripNoWiki = function( s )
+			return ( s:gsub( 'UNIQ%-%-nowiki%-(%d+)%-QINU', function( n ) return mw.nowikis[ tonumber( n ) ] end ) )
+		end,
+		decode = function( s ) return ( s:gsub( '&lt;', '<' ):gsub( '&gt;', '>' ):gsub( '&#123;', '{' ):gsub( '&#124;', '|' ):gsub( '&amp;', '&' ) ) end,
 		encode = function( s )
 			return ( s:gsub( '[&<>"\']', { ['&'] = '&amp;', ['<'] = '&lt;', ['>'] = '&gt;', ['"'] = '&quot;', ["'"] = '&#039;' } ) )
 		end,

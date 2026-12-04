@@ -269,6 +269,19 @@ local function parseDiagram( line )
 	return 'diagram', caption, size, '{{' .. table.concat( kept, '|' ) .. '}}'
 end
 
+-- The template of a diagram line, or nil. MediaWiki expands a template written in the arguments of #invoke before
+-- the module sees them, so the call is written inside <nowiki> (a strip marker here, which mw.text.unstripNoWiki
+-- turns back into the text); the module returns the call unexpanded and MediaWiki expands it then.
+local function diagramCall( l )
+	local body = l:match( '^!!(.*)$' )
+	if not body then return nil end
+	if body:find( 'UNIQ%-%-nowiki' ) and mw.text.unstripNoWiki then
+		body = mw.text.decode( mw.text.unstripNoWiki( body ) )
+	end
+	body = trim( body )
+	return body and body:match( '^{{.*}}$' ) and body or nil
+end
+
 local function parseItem( body )
 	-- bold date first: '''date''' text (the form the plain bullet lists of articles use)
 	local d, rest = body:match( "^'''(.-)'''%s*(.*)$" )
@@ -290,7 +303,7 @@ end
 --   !!== Title ==     a section (!!=== a section inside it, ...); the closing == is optional
 --   !!* ...           an event; !!** an event of a timeline nested inside the event above, !!*** deeper
 --   !![[File:...]]    the picture of the next event
---   !!{{Goban viewer ...}}   a diagram in the same frame (width= and caption= of the call give the box and its caption)
+--   !!<nowiki>{{Goban viewer ...}}</nowiki>   a diagram in the same frame (width= and caption= of the call give the box and its caption)
 -- Every other line is ordinary wikitext: a line of a section's introduction, the continuation of the
 -- event above, or (a line starting with * # : or ;) a list inside it, kept exactly as written.
 function p.parseOutline( text )
@@ -331,8 +344,8 @@ function p.parseOutline( text )
 			local name, caption, size = parseFile( l:sub( 3 ) )
 			pendingFile = pendingFile or {}      -- a list: every picture line before an item belongs to it
 			pendingFile[ #pendingFile + 1 ] = { name, caption, size }
-		elseif l:match( '^!!{{.*}}$' ) then
-			local name, caption, size, raw = parseDiagram( l:sub( 3 ) )
+		elseif diagramCall( l ) then
+			local name, caption, size, raw = parseDiagram( diagramCall( l ) )
 			pendingFile = pendingFile or {}
 			pendingFile[ #pendingFile + 1 ] = { name, caption, size, raw }
 		elseif lastItem and ( cur == lastItem.subs or ( cur == lastItem.text and l:match( '^[%*#:;]' ) ) ) then

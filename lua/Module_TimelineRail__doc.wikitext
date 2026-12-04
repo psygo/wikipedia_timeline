@@ -60,7 +60,7 @@ The first tools. This line is the section's introduction.
 |-
 | <code>!![[File:…]]</code> alone on a line || the picture of the next event
 |-
-| <code>!!{{Goban viewer …}}</code> alone on a line || a diagram (any template) as the picture of the next event, in the same frame: its <code>width=</code> (in px) is the width of the picture, its <code>caption=</code> goes under it inside the frame. The call must be on one line
+| <code>!!&lt;nowiki>{{Goban viewer …}}&lt;/nowiki></code> alone on a line || a diagram (any template; the call goes inside <code>&lt;nowiki></code>, because MediaWiki expands a template in the arguments of #invoke before the module reads them) as the picture of the next event, in the same frame: its <code>width=</code> (in px) is the width of the picture, its <code>caption=</code> goes under it inside the frame. The call must be on one line
 |}
 The List and Table views read the same text (a nested timeline is a nested list, or the rows that follow its event).
 
