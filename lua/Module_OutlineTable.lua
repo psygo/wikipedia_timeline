@@ -55,7 +55,13 @@ local function plainImage( ch )
 	if not ch.image then return '' end
 	local out = {}
 	for _, f in ipairs( ch.images or { { ch.image, ch.caption, ch.imagesize } } ) do
-		out[ #out + 1 ] = '[[File:' .. f[ 1 ] .. '|thumb|none|' .. ( f[ 3 ] or '220px' ) .. '|' .. ( f[ 2 ] or '' ) .. ']]'
+		if f[ 4 ] then   -- a diagram: the template in a plain thumbnail box
+			local w = f[ 3 ] and f[ 3 ]:match( '^%d+' )
+			out[ #out + 1 ] = '<div class="thumb tnone"><div class="thumbinner"' .. ( w and ( ' style="width:' .. w .. 'px"' ) or '' ) .. '>'
+				.. f[ 4 ] .. ( f[ 2 ] and ( '<div class="thumbcaption">' .. f[ 2 ] .. '</div>' ) or '' ) .. '</div></div>'
+		else
+			out[ #out + 1 ] = '[[File:' .. f[ 1 ] .. '|thumb|none|' .. ( f[ 3 ] or '220px' ) .. '|' .. ( f[ 2 ] or '' ) .. ']]'
+		end
 	end
 	return table.concat( out, ' ' )
 end

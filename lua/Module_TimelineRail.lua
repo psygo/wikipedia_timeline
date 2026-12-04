@@ -77,13 +77,12 @@ local function renderEvent( ev, hideTitle )
 		-- several pictures: one row of framed pictures that wraps when there is no more room
 		out[ #out + 1 ] = '<div class="wt-timeline__images">'
 		for _, f in ipairs( ev.images ) do
-			out[ #out + 1 ] = '<span class="wt-timeline__image"' .. boxStyle( f[ 3 ] ) .. '>[[File:' .. f[ 1 ] .. '|' .. ( f[ 3 ] or '100x100px' )
-				.. '|alt=]]' .. ( f[ 2 ] and ( '<span class="wt-timeline__caption">' .. f[ 2 ] .. '</span>' ) or '' ) .. '</span>'
+			out[ #out + 1 ] = '<span class="wt-timeline__image"' .. boxStyle( f[ 3 ] ) .. '>' .. ( f[ 4 ] or ( '[[File:' .. f[ 1 ] .. '|' .. ( f[ 3 ] or '100x100px' ) .. '|alt=]]' ) ) .. ( f[ 2 ] and ( '<span class="wt-timeline__caption">' .. f[ 2 ] .. '</span>' ) or '' ) .. '</span>'
 		end
 		out[ #out + 1 ] = '</div>'
 	elseif ev.image then
-		out[ #out + 1 ] = '<span class="wt-timeline__image"' .. boxStyle( ev.imagesize ) .. '>[[File:' .. ev.image .. '|'
-			.. ( ev.imagesize or '100x100px' ) .. '|alt=' .. ( ev.imagealt or '' ) .. ']]'
+		out[ #out + 1 ] = '<span class="wt-timeline__image"' .. boxStyle( ev.imagesize ) .. '>'
+			.. ( ev.diagram or ( '[[File:' .. ev.image .. '|' .. ( ev.imagesize or '100x100px' ) .. '|alt=' .. ( ev.imagealt or '' ) .. ']]' ) )
 		if ev.caption then out[ #out + 1 ] = '<span class="wt-timeline__caption">' .. ev.caption .. '</span>' end
 		out[ #out + 1 ] = '</span>'
 	end
@@ -252,6 +251,24 @@ local function parseFile( line )
 	return name, caption, size
 end
 
+-- A diagram line: !!{{Goban viewer |...|width=191px |caption=...}}. The template is drawn inside the same framed
+-- box as a picture: its width= gives the width of the box, its caption= becomes the caption of the box (and is
+-- taken out of the call, so that the template does not draw it a second time).
+local function parseDiagram( line )
+	local parts = splitPipes( line:sub( 3, -3 ) )
+	local kept, caption, size = {}, nil, nil
+	for i, part in ipairs( parts ) do
+		local cap = i > 1 and part:match( '^%s*caption%s*=(.*)$' )
+		if cap then
+			caption = trim( cap ) or caption
+		else
+			size = size or ( i > 1 and part:match( '^%s*width%s*=%s*(%d+px)%s*$' ) ) or nil
+			kept[ #kept + 1 ] = part
+		end
+	end
+	return 'diagram', caption, size, '{{' .. table.concat( kept, '|' ) .. '}}'
+end
+
 local function parseItem( body )
 	-- bold date first: '''date''' text (the form the plain bullet lists of articles use)
 	local d, rest = body:match( "^'''(.-)'''%s*(.*)$" )
@@ -273,6 +290,7 @@ end
 --   !!== Title ==     a section (!!=== a section inside it, ...); the closing == is optional
 --   !!* ...           an event; !!** an event of a timeline nested inside the event above, !!*** deeper
 --   !![[File:...]]    the picture of the next event
+--   !!{{Goban viewer ...}}   a diagram in the same frame (width= and caption= of the call give the box and its caption)
 -- Every other line is ordinary wikitext: a line of a section's introduction, the continuation of the
 -- event above, or (a line starting with * # : or ;) a list inside it, kept exactly as written.
 function p.parseOutline( text )
@@ -313,6 +331,10 @@ function p.parseOutline( text )
 			local name, caption, size = parseFile( l:sub( 3 ) )
 			pendingFile = pendingFile or {}      -- a list: every picture line before an item belongs to it
 			pendingFile[ #pendingFile + 1 ] = { name, caption, size }
+		elseif l:match( '^!!{{.*}}$' ) then
+			local name, caption, size, raw = parseDiagram( l:sub( 3 ) )
+			pendingFile = pendingFile or {}
+			pendingFile[ #pendingFile + 1 ] = { name, caption, size, raw }
 		elseif lastItem and ( cur == lastItem.subs or ( cur == lastItem.text and l:match( '^[%*#:;]' ) ) ) then
 			-- ordinary wikitext (lists) inside the event above, exactly as written; a line without a
 			-- marker after one continues it
@@ -368,10 +390,10 @@ local function buildOutline( node, opts, prefix, counter, depth )
 			local images
 			if ch.images then
 				images = {}
-				for _, f in ipairs( ch.images ) do images[ #images + 1 ] = { f[ 1 ], f[ 2 ], f[ 3 ] or '220px' } end
+				for _, f in ipairs( ch.images ) do images[ #images + 1 ] = { f[ 1 ], f[ 2 ], f[ 3 ] or '220px', f[ 4 ] } end
 			end
 			out[ #out + 1 ] = renderItem( {
-				date = ch.date, title = ch.title, text = text, image = ch.image, caption = ch.caption, images = images,
+				date = ch.date, title = ch.title, text = text, image = ch.image, caption = ch.caption, images = images, diagram = ch.images and ch.images[ 1 ][ 4 ],
 				imagesize = ch.image and ( ch.imagesize or '220px' ) or nil,
 				id = prefix .. '_i' .. counter.i, collapsed = opts.collapseItems,
 				sub = ch.children and buildOutline( ch, opts, prefix, counter, depth ) or nil,

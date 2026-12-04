@@ -59,6 +59,8 @@ The first tools. This line is the section's introduction.
 | a line with no marker || continues the line above
 |-
 | <code>!![[File:…]]</code> alone on a line || the picture of the next event
+|-
+| <code>!!{{Goban viewer …}}</code> alone on a line || a diagram (any template) as the picture of the next event, in the same frame: its <code>width=</code> (in px) is the width of the picture, its <code>caption=</code> goes under it inside the frame. The call must be on one line
 |}
 The List and Table views read the same text (a nested timeline is a nested list, or the rows that follow its event).
 
