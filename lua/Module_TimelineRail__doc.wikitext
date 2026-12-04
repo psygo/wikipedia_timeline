@@ -73,5 +73,26 @@ Several <code>!![[File:...|caption]]</code> lines before an event put all the pi
 
 Parameters: <code>open=yes</code>: the rail fades out below the last dot instead of ending there, for a list that is not finished; <code>toc</code>, <code>toclevel</code>: the titles of the sections are real headings of the page, so the table of contents lists them (nested sections one level deeper); <code>toclevel</code> is the level of the top ones (default <code>3</code>, for a timeline under a <code>== Timeline ==</code> heading; 2 to 6) and <code>toc=no</code> makes the titles plain text again; <code>text</code> (or <code>|1=</code>); <code>id</code>, a short prefix for the ids of the items and sections (<code>id=inv2</code> gives <code>inv2_i1</code>, <code>inv2_s1</code>, ...); '''give each outline on a page a different <code>id</code>''' when there is more than one, or their toggles will clash; <code>collapsed=sections</code>, <code>items</code> or <code>all</code> to start closed; <code>title</code> to make it a column of a parallel group. Use <code>|text=</code> when the text contains <code>=</code>; wrap a literal pipe in <code>{{tl|!}}</code>.
 
+== Lengths: above and below ==
+An event can say how long the rail is around it, in px, with <code>[above=… below=…]</code> right after its stars. This lets a long period have a long rail, with the events that happened inside it nested in that space (<code>!!**</code>), and lets a gap in time show as a gap in the rail.
+<syntaxhighlight lang="wikitext">
+{{#invoke:TimelineRail|outline |id=lengths1 |toc=no
+|text=
+!!*[below=150] '''1800–1850''' ;; Period A ;; A long period: the rail under it is 150 px long.
+!!** '''1810''' ;; First event inside A ;; Nested, so it sits in the space.
+!!** '''1835''' ;; Second event inside A ;; Also nested.
+!!*[above=50 below=30] '''1900''' ;; After a break ;; 50 px of blank space above, where the rail is cut, and 30 px of rail below.
+!!* '''1910''' ;; An event with no lengths ;; The usual gap.
+}}
+</syntaxhighlight>
+{{#invoke:TimelineRail|outline |id=lengths2 |toc=no
+|text=
+!!*[below=150] '''1800–1850''' ;; Period A ;; A long period: the rail under it is 150 px long.
+!!** '''1810''' ;; First event inside A ;; Nested, so it sits in the space.
+!!** '''1835''' ;; Second event inside A ;; Also nested.
+!!*[above=50 below=30] '''1900''' ;; After a break ;; 50 px of blank space above, where the rail is cut, and 30 px of rail below.
+!!* '''1910''' ;; An event with no lengths ;; The usual gap.
+}}
+
 == See also ==
 * [[Template:TimelineRail]], the template family this module replaces
