@@ -6,6 +6,11 @@ export function h( tag, cls, attrs, ...kids ) {
 	for ( const k of kids ) { if ( k ) { el.append( k ); } }
 	return el;
 }
+/** A length in px for above= / below=: "40" or "40px", 0 to 2000; anything else is null. */
+export function px( v ) {
+	const m = /^\s*(\d+(?:\.\d+)?)\s*(?:px)?\s*$/.exec( v == null ? '' : String( v ) );
+	return m && Number( m[ 1 ] ) <= 2000 ? Number( m[ 1 ] ) : null;
+}
 export const isTag = ( n, t ) => n.nodeType === 1 && n.localName === t;
 export const blank = ( n ) => n.nodeType === 8 || ( n.nodeType === 3 && !n.textContent.trim() );
 export const bool = ( el, name ) => el.hasAttribute( name ) && el.getAttribute( name ) !== 'false';

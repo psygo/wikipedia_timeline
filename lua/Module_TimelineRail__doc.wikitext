@@ -35,6 +35,7 @@ The first tools. This line is the section's introduction.
 !![[File:Hand axe.jpg|thumb|A hand axe]]
 !!* 400 kya ;; Fire ;; Controlled use of fire.
 !!** '''c. 400 kya''' an event of a timeline nested inside the one above
+!!*[above=40 below=120] 300 kya ;; Wooden spears ;; Set the lengths of the rail (see the table)
 !!=== A section inside it ===
 !!* '''300 kya''' Wooden spears.
 !!== Middle Paleolithic ==
@@ -53,6 +54,8 @@ The first tools. This line is the section's introduction.
 | <code>!!* date ;; title ;; text</code> || an event with a title; the text may be left out
 |-
 | <code>!!** …</code>, <code>!!*** …</code> || an event of a timeline nested inside the event above it
+|-
+| <code>!!*[above=40 below=120] …</code> (also <code>!!**[…]</code>) || optional lengths in px, written right after the stars, either or both: <code>below</code> is the length of the rail under the event (in place of the usual gap of about 16 px, and below its nested timeline, so there is room for events that come later or for a long period), <code>above</code> is blank space above the event, where the rail is cut. Values are plain numbers (<code>40</code> or <code>40px</code>, up to 2000); anything else is ignored. Not used in grouped timelines (<code>parallel</code> with <code>grouped</code>) or on sections. The <code>TimelineRail/item</code> template does not have them; the module's <code>item</code> takes <code>|above=</code> and <code>|below=</code>.
 |-
 | lines starting with <code>*</code>, <code>#</code>, <code>:</code> or <code>;</code> || ordinary wikitext inside the event above, exactly as written (lists nest as on any page)
 |-

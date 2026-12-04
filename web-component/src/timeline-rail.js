@@ -33,7 +33,7 @@
  * item or section named by location.hash.
  */
 import baseCss from './timeline.css.js';
-import { h, isTag, blank, bool, whenParsed } from './util.js';
+import { h, isTag, blank, bool, px, whenParsed } from './util.js';
 import { DATA_TAGS } from './data.js';
 
 // Links inside the shadow root do not see the page's link colour; use the same token.
@@ -124,6 +124,7 @@ export class TimelineRail extends HTMLElement {
 			const ev = this.#readEvent( el );
 			const node = { kind: tag === 'timeline-item' ? 'item' : 'section', el, key, id: el.id || '', ev,
 				collapsed: bool( el, 'collapsed' ), last: bool( el, 'last' ),
+				above: px( el.getAttribute( 'above' ) ), below: px( el.getAttribute( 'below' ) ),
 				date: el.getAttribute( 'date' ) || '', title: el.getAttribute( 'title' ) || '',
 				summary: el.getAttribute( 'summary' ) || '', collapsible: el.getAttribute( 'collapsible' ) !== 'false' };
 			node.events = [ ...el.children ].filter( ( c ) => isTag( c, 'timeline-event' ) ).map( ( c ) => this.#readEvent( c ) );
@@ -159,6 +160,12 @@ export class TimelineRail extends HTMLElement {
 		const cls = 'wt-timeline__item' + ( collapsible ? ' wt-timeline__item--collapsible mw-collapsible' : '' )
 			+ ( node.last ? ' wt-timeline__item--last' : '' );
 		const li = h( 'li', cls, { 'data-key': node.key } );
+		// above: blank space over the item (the rail is cut there); below: the length of the rail under it, in px
+		if ( node.above > 0 ) {
+			li.style.marginTop = node.above + 'px';
+			li.append( h( 'span', 'wt-timeline__above', { style: 'height:' + node.above + 'px;top:-' + node.above + 'px' } ) );
+		}
+		if ( node.below != null ) { li.style.paddingBottom = node.below + 'px'; }
 		const date = h( 'span', 'wt-timeline__date', null, node.date );
 		const events = h( 'div', 'wt-timeline__events', null,
 			...( node.events.length ? node.events.map( ( e ) => this.#event( e, false ) ) : [ this.#event( ev, collapsible ) ] ) );

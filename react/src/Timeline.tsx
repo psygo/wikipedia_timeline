@@ -124,6 +124,10 @@ export interface TimelineItemProps extends EventData {
   collapsible?: boolean;
   /** Last item of the timeline: the rail stops at its dot. */
   last?: boolean;
+  /** Blank space above the item, in px: the rail is cut there. */
+  above?: number;
+  /** Length of the rail under the item, in px (default: about 16). */
+  below?: number;
   id?: string;
   /** Several events on the same dot; replaces text/image. */
   events?: EventData[];
@@ -134,7 +138,7 @@ export interface TimelineItemProps extends EventData {
 }
 
 export function TimelineItem(props: TimelineItemProps) {
-  const { date, title, summary, collapsed, open: controlled, onOpenChange, collapsible = true, last, id, events, sub, children } = props;
+  const { date, title, summary, collapsed, open: controlled, onOpenChange, collapsible = true, last, above, below, id, events, sub, children } = props;
   const [open, setOpen] = useOpen(!collapsed, controlled, onOpenChange);
   const root = useContext(RootBus);
   const key = useId();
@@ -174,11 +178,15 @@ export function TimelineItem(props: TimelineItemProps) {
     + (canCollapse && !open ? ' mw-collapsed' : '')
     + (last ? ' wt-timeline__item--last' : '');
 
+  const gap = above && above > 0 ? <span className="wt-timeline__above" style={{ height: above, top: -above }} /> : null;
+  const style = above || below != null ? { marginTop: above && above > 0 ? above : undefined, paddingBottom: below } : undefined;
+
   if (!canCollapse) {
-    return <li className={cls} id={id}><span className="wt-timeline__date">{date}</span>{body}</li>;
+    return <li className={cls} id={id} style={style}>{gap}<span className="wt-timeline__date">{date}</span>{body}</li>;
   }
   return (
-    <li className={cls} id={id}>
+    <li className={cls} id={id} style={style}>
+      {gap}
       <div className="wt-timeline__row" role="button" tabIndex={0} aria-expanded={open} {...h}>
         <span className="wt-timeline__date">{date}</span>
         {events?.length

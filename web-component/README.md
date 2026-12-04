@@ -22,7 +22,7 @@ Open `demo/index.html` through a local server (modules do not load from `file://
 | Element | Attributes | Content |
 |---|---|---|
 | `<timeline-rail>` | `grouped` (align the dots of side-by-side columns) | items, sections, gaps, or columns |
-| `<timeline-item>` | `date`, `title`, `summary`, `image`, `image-alt`, `image-width`, `caption`, `id`, `collapsed`, `collapsible="false"`, `last` | the text (any HTML); nested `<timeline-item>`s are a sub timeline; `<timeline-event>`s put several events on one dot |
+| `<timeline-item>` | `date`, `title`, `summary`, `image`, `image-alt`, `image-width`, `caption`, `id`, `collapsed`, `collapsible="false"`, `last`, `above`, `below` (px: blank space above the item with the rail cut there, and the length of the rail under it) | the text (any HTML); nested `<timeline-item>`s are a sub timeline; `<timeline-event>`s put several events on one dot |
 | `<timeline-section>` | `title`, `id`, `collapsed`, `text`, `image`, `caption` | items and sections, to any depth; other content is the introduction in the row |
 | `<timeline-event>` | `title`, `text`, `image`, `image-alt`, `image-width`, `caption` | the text |
 | `<timeline-column>` | `title` | items; several columns make timelines side by side |

@@ -47,6 +47,7 @@ compared with ordinary headings, paragraphs and lists around it.</p>
 <li><a href="#Players_programs_organisations_parallel_timelines"><span class="tocnumber">3.7</span> <span class="toctext">Players, programs, organisations: parallel timelines</span></a></li>
 <li><a href="#Parallel_and_grouped_timelines"><span class="tocnumber">3.8</span> <span class="toctext">Parallel and grouped timelines</span></a></li>
 <li><a href="#Date_ranges_the_Gantt_view"><span class="tocnumber">3.9</span> <span class="toctext">Date ranges: the Gantt view</span></a></li>
+<li><a href="#Rail_lengths_above_and_below"><span class="tocnumber">3.10</span> <span class="toctext">Rail lengths: above and below</span></a></li>
 </ul>
 <li><a href="#See_also"><span class="tocnumber">4</span> <span class="toctext">See also</span></a></li>
 <li><a href="#References"><span class="tocnumber">5</span> <span class="toctext">References</span></a></li>
@@ -312,6 +313,22 @@ another view of the same data: pick it in the View menu.</p>
 	<outline-list for="ex10" label="List"></outline-list>
 	<outline-table for="ex10" label="Table"></outline-table>
 </view-switcher>
+
+<h3 id="Rail_lengths_above_and_below">Rail lengths: above and below</h3>
+<p>Each item can set two lengths in px. <code>below</code> is the length of the rail under the item (its sub timeline sits inside that
+space, and a long period gets a long rail); <code>above</code> is blank space over the item, where the rail is cut. Here the
+second item has <code>below="120"</code> and the third <code>above="50"</code>.</p>
+
+<timeline-data id="ex11">
+	<timeline-item date="1800" title="Default spacing">Nothing set.</timeline-item>
+	<timeline-item date="1850" title="A long rail below" below="120">The rail under this item is 120 px, after its own timeline.
+		<timeline-item date="1860" title="First nested event">Sits inside the space.</timeline-item>
+		<timeline-item date="1880" title="Second nested event" below="30">With its own 30 px.</timeline-item>
+	</timeline-item>
+	<timeline-item date="1950" title="A break above" above="50">The rail is cut for 50 px above this item.</timeline-item>
+	<timeline-item date="2000" title="Back to normal">Nothing set.</timeline-item>
+</timeline-data>
+<timeline-rail for="ex11"></timeline-rail>
 
 <h2 id="See_also">See also</h2>
 <ul>

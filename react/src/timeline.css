@@ -486,6 +486,35 @@
 }
 
 /*
+ * Item lengths (|above= and |below= of an item, in px). below: the rail under the item is that long (the item's
+ * padding-bottom, inline, replaces the usual 1em). above: blank space between the rail above and the item
+ * (margin-top, inline); the rail is cut there by a strip in the page colour (span.wt-timeline__above, whose
+ * height and offset are inline), put where the rail runs, like the --last strip.
+ */
+.wt-timeline__above {
+	position: absolute;
+	left: 3px;
+	width: 4px;
+	background: var( --background-color-base, #fff );
+}
+
+@media ( min-width: 640px ) {
+	.wt-timeline__above {
+		left: calc( 7.5em - 2px );
+	}
+
+	.wt-timelines .wt-timeline__above,
+	.wt-timeline--sub > .wt-timeline__item > .wt-timeline__above {
+		left: 3px;
+	}
+}
+
+/* In grouped timelines each item draws its own rail: the lengths do not apply. */
+.wt-timelines--grouped .wt-timeline__above {
+	display: none;
+}
+
+/*
  * Timeline sections: a red dot and a title on the rail; clicking it collapses the
  * whole inner timeline, which is indented. The body has the page background so the
  * outer rail does not run through the inner timeline, and sections nest freely.

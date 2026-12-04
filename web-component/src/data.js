@@ -8,7 +8,7 @@
  *   <timeline-rail for="go"></timeline-rail>   <outline-list for="go"></outline-list>
  *
  * <timeline-item>     date, title, summary, image, image-alt, image-width, caption, id, collapsed,
- *                     collapsible="false", last. Content: the text (any HTML). Nested items are sub items;
+ *                     collapsible="false", last, above, below (px). Content: the text (any HTML). Nested items are sub items;
  *                     <timeline-event>s put several events on one dot.
  * <timeline-section>  title, id, collapsed, text, image, caption, ... Other content is its introduction.
  * <timeline-gap>      an empty slot, to line up dots in grouped columns.

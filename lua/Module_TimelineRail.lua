@@ -32,6 +32,15 @@ local function esc( s )
 	return mw.text.encode( s )
 end
 
+-- A length in px for |above= / |below=: "40" or "40px", from 0 to 2000; anything else is ignored (nil).
+local function px( v )
+	if v == nil then return nil end
+	local n = tostring( v ):match( '^%s*(%d+%.?%d*)%s*p?x?%s*$' )
+	n = n and tonumber( n )
+	if not n or n > 2000 then return nil end
+	return n
+end
+
 local function styles( frame )
 	return frame:extensionTag( 'templatestyles', '', { src = STYLES } )
 end
@@ -93,17 +102,27 @@ local function renderEvent( ev, hideTitle )
 end
 
 -- item: { date, title, summary, text, image, imagesize, imagealt, caption, id, collapsed, collapsible,
---         last, events (string of rendered events), sub (string of rendered items) }
+--         last, above, below (px: blank space above the item, rail below it), events (string of rendered events),
+--         sub (string of rendered items) }
 local function renderItem( it )
 	local collapsible = it.collapsible ~= false
 		and ( it.title or it.text or it.image or it.events or it.sub ) ~= nil
 	local id = it.id or anchor( ( it.date or '' ) .. '_' .. ( it.title or it.summary or '' ) )
 	local out = {}
+	-- above: blank space between the rail above and this item (the rail is cut there, see the styles);
+	-- below: the length of the rail under the item, in place of the usual 1em. Both are plain numbers of px.
+	local above, below = px( it.above ), px( it.below )
+	local style = ''
+	if above and above > 0 then style = style .. 'margin-top:' .. above .. 'px;' end
+	if below then style = style .. 'padding-bottom:' .. below .. 'px;' end
+	style = style ~= '' and ( ' style="' .. style .. '"' ) or ''
+	local cut = above and above > 0
+		and ( '<span class="wt-timeline__above" style="height:' .. above .. 'px;top:-' .. above .. 'px"></span>' ) or ''
 	if collapsible then
 		out[ #out + 1 ] = '<li class="wt-timeline__item wt-timeline__item--collapsible mw-collapsible'
 			.. ( it.collapsed and ' mw-collapsed' or '' )
 			.. ( it.last and ' wt-timeline__item--last' or '' )
-			.. '" id="mw-customcollapsible-' .. esc( id ) .. '">'
+			.. '" id="mw-customcollapsible-' .. esc( id ) .. '"' .. style .. '>' .. cut
 		out[ #out + 1 ] = '<div class="wt-timeline__row mw-customtoggle-' .. esc( id ) .. '">'
 			.. '<span class="wt-timeline__date">' .. ( it.date or '' ) .. '</span>'
 		if it.events then
@@ -113,7 +132,7 @@ local function renderItem( it )
 		end
 		out[ #out + 1 ] = '</div><div class="wt-timeline__body mw-collapsible-content">'
 	else
-		out[ #out + 1 ] = '<li class="wt-timeline__item' .. ( it.last and ' wt-timeline__item--last' or '' ) .. '">'
+		out[ #out + 1 ] = '<li class="wt-timeline__item' .. ( it.last and ' wt-timeline__item--last' or '' ) .. '"' .. style .. '>' .. cut
 		out[ #out + 1 ] = '<span class="wt-timeline__date">' .. ( it.date or '' ) .. '</span>'
 	end
 	out[ #out + 1 ] = '<div class="wt-timeline__events">' .. ( it.events or renderEvent( it, collapsible ) ) .. '</div>'
@@ -173,7 +192,7 @@ function p.item( frame )
 		date = a.date, title = a.title, summary = a.summary, text = a.text, image = a.image,
 		imagesize = a.imagesize, imagealt = a.imagealt, caption = a.caption, id = a.id,
 		collapsed = a.collapsed ~= nil, collapsible = a.collapsible ~= 'no', last = a.last ~= nil,
-		events = a.events, sub = a.sub,
+		above = a.above, below = a.below, events = a.events, sub = a.sub,
 	} )
 end
 
@@ -208,6 +227,8 @@ end
 --   !!* '''3.3 mya''' Oldest stone tools.    an event: bold date, then the text
 --   !!* 1612 ;; The Go academy ;; Text       an event with a title: date ;; title ;; text
 --   !!** '''1603''' ...                      an event of a timeline nested inside the event above (!!*** deeper)
+--   !!*[above=40 below=120] 1850 ;; ...      optional lengths in px: blank space above the event (the rail is cut there) and
+--                                            the length of the rail below it (the usual gap is about 16 px); works on !!** too
 --   * a list                                 a line starting with * # : or ; is ordinary wikitext inside the event
 --   !![[File:X.jpg|thumb|Caption]]           the picture of the next event (several lines: several pictures, in a row that wraps)
 --   a continuation line                      goes on the text of the event above
@@ -302,7 +323,8 @@ end
 -- intro = {...}, children }) or an item ({ date, title, text, subs, image, caption, children }).
 -- Every line of the outline's own syntax starts with !! (nothing else in wikitext does):
 --   !!== Title ==     a section (!!=== a section inside it, ...); the closing == is optional
---   !!* ...           an event; !!** an event of a timeline nested inside the event above, !!*** deeper
+--   !!* ...           an event; !!** an event of a timeline nested inside the event above, !!*** deeper;
+--                     !!*[above=40 below=120] ... sets its above/below lengths (px; item.above, item.below)
 --   !![[File:...]]    the picture of the next event
 --   !!<nowiki>{{Goban viewer ...}}</nowiki>   a diagram in the same frame (width= and caption= of the call give the box and its caption)
 -- Every other line is ordinary wikitext: a line of a section's introduction, the continuation of the
@@ -328,8 +350,18 @@ function p.parseOutline( text )
 		elseif l:match( '^!!%*' ) then
 			local stars, rest = l:match( '^!!(%*+)%s*(.*)$' )
 			local depth = #stars
+			-- optional lengths right after the stars: [above=40 below=120] (not a link: one [ and it holds key=value)
+			local above, below
+			local opts, after = rest:match( '^%[([^%[%]]*)%]%s*(.*)$' )
+			if opts and ( opts:lower():match( '^%s*above%s*=' ) or opts:lower():match( '^%s*below%s*=' ) ) then
+				for k, v in opts:gmatch( '(%a+)%s*=%s*([%w%.]+)' ) do
+					k = k:lower()
+					if k == 'above' then above = px( v ) elseif k == 'below' then below = px( v ) end
+				end
+				rest = after
+			end
 			local date, title, body = parseItem( rest )
-			lastItem = { date = date, title = title, text = { body }, subs = {} }
+			lastItem = { date = date, title = title, text = { body }, subs = {}, above = above, below = below }
 			if pendingFile then
 				lastItem.image, lastItem.caption, lastItem.imagesize = pendingFile[ 1 ][ 1 ], pendingFile[ 1 ][ 2 ], pendingFile[ 1 ][ 3 ]
 				lastItem.images = pendingFile
@@ -409,7 +441,7 @@ local function buildOutline( node, opts, prefix, counter, depth )
 			out[ #out + 1 ] = renderItem( {
 				date = ch.date, title = ch.title, text = text, image = ch.image, caption = ch.caption, images = images, diagram = ch.images and ch.images[ 1 ][ 4 ],
 				imagesize = ch.image and ( ch.imagesize or '220px' ) or nil,
-				id = prefix .. '_i' .. counter.i, collapsed = opts.collapseItems,
+				id = prefix .. '_i' .. counter.i, collapsed = opts.collapseItems, above = ch.above, below = ch.below,
 				sub = ch.children and buildOutline( ch, opts, prefix, counter, depth ) or nil,
 			} )
 		end

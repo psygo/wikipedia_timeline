@@ -21,7 +21,7 @@ Develop: `npm install`, then `npm run dev` (demo app in `demo/`), `npm run typec
 | Component | Props |
 |---|---|
 | `TimelineRail` | `grouped`; children are items and sections, or `TimelineColumn`s for timelines side by side |
-| `TimelineItem` | `date`, `title`, `summary`, `image`, `imageAlt`, `imageWidth`, `caption`, `id`, `collapsed`, `open` + `onOpenChange` (controlled), `collapsible={false}`, `last`, `events` (several events on one dot), `sub` (a nested timeline); the text is the children |
+| `TimelineItem` | `date`, `title`, `summary`, `image`, `imageAlt`, `imageWidth`, `caption`, `id`, `collapsed`, `open` + `onOpenChange` (controlled), `collapsible={false}`, `last`, `above`, `below` (px: blank space above the item with the rail cut there, and the length of the rail under it), `events` (several events on one dot), `sub` (a nested timeline); the text is the children |
 | `TimelineSection` | `title`, `id`, `collapsed`, `open` + `onOpenChange`, `intro` or `text`, `image`, `caption`; children are items and sections, to any depth |
 | `TimelineColumn` | `title`; items |
 | `TimelineGap` | none; fills a slot so grouped columns line up |
