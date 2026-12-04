@@ -179,7 +179,7 @@
    1 px of room on each side outside the board is taken off (the module makes the box 2 px narrower). */
 .wt-timeline__image > .gbv {
 	margin: 0 -1px 3px;
-	max-width: none; /* its own width is 2 px more than the box's inside */
+	max-width: calc( 100% + 2px ); /* its own width is 2 px more than the box's inside; in a narrow column it shrinks with the box */
 }
 
 .wt-timeline__image img {
