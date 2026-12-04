@@ -174,3 +174,8 @@ Add <code>grouped=yes</code>. At 640 px and wider the n-th item of every timelin
 ; TimelineRail/event: same fields as the one-event shorthand.
 ; TimelineRail/gap: no parameters.
 ; TimelineRail/section: <code>title</code>, <code>1</code> (items and sections), <code>collapsed</code>, <code>id</code>; optional <code>text</code>, <code>image</code>, <code>imagesize</code>, <code>imagealt</code>, <code>caption</code> (shown beside the dot).
+
+<includeonly>{{Sandbox other||
+<!-- Categories below this line -->
+[[Category:Generic timeline templates]]
+}}</includeonly>
