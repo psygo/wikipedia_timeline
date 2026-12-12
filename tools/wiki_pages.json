@@ -34,7 +34,8 @@
       {"page": "Module:OutlineTable", "file": "lua/Module_OutlineTable.lua"},
       {"page": "User:Fanaro009/ViewSwitcher.js", "file": "userscript/ViewSwitcher.js"},
       {"page": "User:Fanaro009/common.js", "file": "userscript/wiktionary_common.js"},
-      {"page": "User:Fanaro009/niger", "file": "drafts/Wiktionary_User_Fanaro009_niger__lua.wikitext"}
+      {"page": "User:Fanaro009/niger", "file": "drafts/Wiktionary_User_Fanaro009_niger__lua.wikitext"},
+      {"page": "User:Fanaro009/quarantine", "file": "drafts/Wiktionary_User_Fanaro009_quarantine__lua.wikitext"}
     ]}
   }
 }
