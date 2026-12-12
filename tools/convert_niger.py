@@ -6,10 +6,12 @@ Usage: python3 tools/convert_niger.py [--module=TimelineRail] [out.wikitext]
 The entry is fetched live (Wiktionary text is CC BY-SA 4.0; say so in the edit summary: "copy of [[niger]] with a
 timeline section"). The timeline goes at the end of the Latin Usage notes, before Declension, and only uses what the
 entry itself quotes: the two Latin passages (Ovid, Suetonius). Add more events with a source before using it for
-anything but a test. Needs Module:TimelineRail and Template:TimelineRail/styles.css on Wiktionary (a separate wiki,
+anything but a test. Has the View button (Timeline, List, Table). Needs the modules, the stylesheets and the script listed under Wiktionary in README.md, on Wiktionary (a separate wiki,
 nothing is shared with Wikipedia): see "Wiktionary" in README.md. Only en.wiktionary.org is contacted.
 """
 import pathlib, subprocess, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from outline_call import invoke
 
 root = pathlib.Path(__file__).resolve().parent.parent
 FLAGS = [a for a in sys.argv[1:] if a.startswith('--')]
@@ -27,8 +29,8 @@ EVENTS = """\
 !!* Late 1st century BC ;; Ovid, ''Amores'' ;; ''Niger'' (here ''nigra'') describes dark hair: ''Leda fuit '''nigra''' conspicienda coma'', "Leda was famed for her black hair" (''Amores'' 2.4).
 !!* c. AD 121 ;; Suetonius, ''De vita Caesarum'' ;; ''Niger'' describes the eyes of Julius Caesar, ''nigris uegetisque oculis'', "black and piercing eyes" (''Vita divi Iuli'' 45), and the hair of Nero's ancestor Lucius Domitius, turned "from black to ruddy" (''Vita Neronis'' 1)."""
 
-timeline = ('====Timeline====\n'
-            '{{#invoke:%s|outline |id=niger\n|text=\n%s\n}}\n\n' % (MODULE, EVENTS))
+# the outline inside Module:ViewSwitcher: Timeline (default), List and Table, chosen with the View button
+timeline = '====Timeline====\n' + invoke(MODULE, 'niger', EVENTS, flags=['--switcher'] + FLAGS) + '\n\n'
 
 marker = '====Declension===='
 head, sep, latin = entry.partition('==Latin==')

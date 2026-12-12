@@ -28,6 +28,12 @@
     "wiktionary": {"host": "en.wiktionary.org", "pages": [
       {"page": "Module:TimelineRail", "file": "lua/Module_TimelineRail.lua"},
       {"page": "Template:TimelineRail/styles.css", "file": "template/TimelineRail__styles.css"},
+      {"page": "Module:ViewSwitcher", "file": "lua/Module_ViewSwitcher.lua"},
+      {"page": "Module:ViewSwitcher/styles.css", "file": "lua/ViewSwitcher__styles.css"},
+      {"page": "Module:OutlineList", "file": "lua/Module_OutlineList.lua"},
+      {"page": "Module:OutlineTable", "file": "lua/Module_OutlineTable.lua"},
+      {"page": "User:Fanaro009/ViewSwitcher.js", "file": "userscript/ViewSwitcher.js"},
+      {"page": "User:Fanaro009/common.js", "file": "userscript/wiktionary_common.js"},
       {"page": "User:Fanaro009/niger", "file": "drafts/Wiktionary_User_Fanaro009_niger__lua.wikitext"}
     ]}
   }

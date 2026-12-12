@@ -55,7 +55,8 @@ From the name of the {{w|Niger River}}, from {{der|en|la|Nigris}}. See further e
 * Widely used as a [[specific epithet]].
 
 ====Timeline====
-{{#invoke:TimelineRail|outline |id=niger
+{{#invoke:ViewSwitcher|switch |views=*Timeline=TimelineRail.outline; List=OutlineList.list; Table=OutlineTable.table
+|id=niger
 |text=
 !!* Late 1st century BC ;; Ovid, ''Amores'' ;; ''Niger'' (here ''nigra'') describes dark hair: ''Leda fuit '''nigra''' conspicienda coma'', "Leda was famed for her black hair" (''Amores'' 2.4).
 !!* c. AD 121 ;; Suetonius, ''De vita Caesarum'' ;; ''Niger'' describes the eyes of Julius Caesar, ''nigris uegetisque oculis'', "black and piercing eyes" (''Vita divi Iuli'' 45), and the hair of Nero's ancestor Lucius Domitius, turned "from black to ruddy" (''Vita Neronis'' 1).
