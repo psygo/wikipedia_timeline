@@ -128,6 +128,8 @@ def login():
         cred = (os.environ['WIKI_BOT_USER'], os.environ['WIKI_BOT_PASSWORD'])
     else:
         svc = 'timeline-wiki-' + (os.environ.get('WIKI_LOGIN_FROM') or WIKI)   # WIKI_LOGIN_FROM=en: reuse that site's Keychain item
+        if WIKI != 'en' and not subprocess.run(['security', 'find-generic-password', '-s', svc], capture_output=True).returncode == 0:
+            svc = 'timeline-' + WIKI        # the item may also be named timeline-wiktionary
         who = subprocess.run(['security', 'find-generic-password', '-s', svc], capture_output=True, text=True).stdout
         name = next((l.split('"')[3] for l in who.splitlines() if '"acct"' in l), None)
         pw = subprocess.run(['security', 'find-generic-password', '-s', svc, '-w'], capture_output=True, text=True).stdout.strip()
