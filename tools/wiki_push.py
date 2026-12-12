@@ -19,18 +19,27 @@ Rules built into `push` (they come from Wikipedia:AI agents and the bot policy, 
 The login is a bot password (Special:BotPasswords), kept in the macOS Keychain, never in the repository or on the
 command line:  security add-generic-password -s timeline-wiki-en -a 'Name@botname' -w   (it asks for the password).
 Or the environment variables WIKI_BOT_USER and WIKI_BOT_PASSWORD. The password is never printed.
-Only the wiki of the manifest (en.wikipedia.org) is contacted; every request has a 40 s limit.
+Only the host of the chosen site of the manifest (en.wikipedia.org, or en.wiktionary.org with --wiki wiktionary) is contacted; every request has a 40 s limit.
 """
 import argparse, difflib, hashlib, http.cookiejar, json, os, pathlib, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 root = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = json.loads((root / 'tools' / 'wiki_pages.json').read_text())
-USER, WIKI = MANIFEST['user'], MANIFEST['wiki']
-API = 'https://%s.wikipedia.org/w/api.php' % WIKI
+USER = MANIFEST['user']
+# --wiki en (default) or wiktionary, before the command: which site of the manifest this run works on
+WIKI = 'en'
+if len(sys.argv) > 2 and sys.argv[1] == '--wiki':
+    WIKI = sys.argv[2]; del sys.argv[1:3]
+if WIKI not in MANIFEST['sites']:
+    raise SystemExit('unknown wiki %r: one of %s' % (WIKI, ', '.join(MANIFEST['sites'])))
+SITE = MANIFEST['sites'][WIKI]
+PAGES = SITE['pages']
+API = 'https://%s/w/api.php' % SITE['host']
 UA = 'timeline-draft/1.0'
 STATE = root / 'tools' / '.cache' / 'wiki_state.json'
-SUFFIX = ' ([[WP:ASSISTED|AI assisted edit]])'
+SUFFIX = ' ([[WP:ASSISTED|AI assisted edit]])' if WIKI == 'en' else ' ([[w:WP:ASSISTED|AI assisted edit]])'
 PAUSE = 10
+SUF = '' if WIKI == 'en' else '-' + WIKI      # the talk-page state of each site is kept apart (the old key stays 'talk')
 
 jar = http.cookiejar.CookieJar()
 opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
@@ -81,7 +90,7 @@ def live(page):
 
 
 def entry(page):
-    for e in MANIFEST['pages']:
+    for e in PAGES:
         if e['page'] == page:
             return e
     raise SystemExit('%r is not in tools/wiki_pages.json: only those pages may be edited' % page)
@@ -118,7 +127,7 @@ def login():
     if os.environ.get('WIKI_BOT_USER') and os.environ.get('WIKI_BOT_PASSWORD'):
         cred = (os.environ['WIKI_BOT_USER'], os.environ['WIKI_BOT_PASSWORD'])
     else:
-        svc = 'timeline-wiki-' + WIKI
+        svc = 'timeline-wiki-' + (os.environ.get('WIKI_LOGIN_FROM') or WIKI)   # WIKI_LOGIN_FROM=en: reuse that site's Keychain item
         who = subprocess.run(['security', 'find-generic-password', '-s', svc], capture_output=True, text=True).stdout
         name = next((l.split('"')[3] for l in who.splitlines() if '"acct"' in l), None)
         pw = subprocess.run(['security', 'find-generic-password', '-s', svc, '-w'], capture_output=True, text=True).stdout.strip()
@@ -135,7 +144,7 @@ def login():
 
 def cmd_status(a):
     st = state().get(WIKI, {})
-    for e in MANIFEST['pages']:
+    for e in PAGES:
         text, rev, by = live(e['page'])
         mine = local(e)
         known = st.get(e['page'], {}).get('sha')
@@ -162,7 +171,7 @@ def cmd_diff(a):
 def cmd_talk_seen(a):
     t = talk_state()
     st = state()
-    st['talk'] = {'revid': t['revid'] if t else None}
+    st['talk' + SUF] = {'revid': t['revid'] if t else None}
     save(st)
     print('talk page marked as read at revision %s' % (t['revid'] if t else '-'))
 
@@ -187,7 +196,7 @@ def cmd_push(a):
         show_diff(text, new, page); raise SystemExit(2)
     # 2. messages first
     st = state()
-    seen = st.get('talk', {}).get('revid')
+    seen = st.get('talk' + SUF, {}).get('revid')
     t = talk_state()
     if t and t['revid'] != seen and not a.ack_talk:
         print('User talk:%s changed since the last check (latest edit by %s, %s: %s).' % (USER, t['user'], t['timestamp'], t['comment']))
@@ -214,9 +223,9 @@ def cmd_push(a):
     st = state()
     st.setdefault(WIKI, {})[page] = {'sha': sha(new), 'revid': ed.get('newrevid')}
     if t:
-        st['talk'] = {'revid': t['revid']}
+        st['talk' + SUF] = {'revid': t['revid']}
     save(st)
-    print('edited %s as %s: https://%s.wikipedia.org/w/index.php?diff=%s' % (page, name, WIKI, ed.get('newrevid', 'prev')))
+    print('edited %s as %s: https://%s/w/index.php?diff=%s' % (page, name, SITE['host'], ed.get('newrevid', 'prev')))
     time.sleep(PAUSE)
 
 

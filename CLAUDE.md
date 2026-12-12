@@ -22,7 +22,7 @@ every wiki page and the file to paste into it; `lua/README.md` has the step by s
 ## Updating Wikipedia (Claude does it, within the rules)
 
 The user has asked Claude to update the wiki pages from the repository. Tool: `python3 tools/wiki_push.py` (read its
-docstring); the pages it may touch are listed in `tools/wiki_pages.json` and nothing else.
+docstring); the pages it may touch are listed in `tools/wiki_pages.json` and nothing else. `--wiki wiktionary` (before the command) works on en.wiktionary.org, with the same rules; it reuses the `timeline-wiki-en` Keychain login through `WIKI_LOGIN_FROM=en` (it works there, as of 2026-12-12).
 
 **Not a bot, and it should not become one.** [Wikipedia:AI agents and the bot policy](https://en.wikipedia.org/wiki/Wikipedia:AI_agents_and_the_bot_policy)
 says an autonomous AI agent is always a bot, and that a request for approval (BRFA) for one "will almost certainly be
