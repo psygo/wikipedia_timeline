@@ -1,0 +1,3 @@
+<includeonly>{{#invoke:TimelineRail|outline}}</includeonly><noinclude>
+Wrapper for [[Module:TimelineRail]]: the entry namespace does not allow <code>&#123;&#123;#invoke:&#125;&#125;</code> directly, so a page calls <code>&#123;&#123;TimelineRail/outline|id=…|text=…&#125;&#125;</code> instead. See the module's documentation.
+</noinclude>

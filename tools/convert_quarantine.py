@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Draft for en.wiktionary.org: User:Fanaro009/quarantine, a copy of the entry [[quarantine]] with a timeline of the noun.
 
-Usage: python3 tools/convert_quarantine.py [--module=TimelineRail] [--switcher] [out.wikitext]
+Usage: python3 tools/convert_quarantine.py [--module=TimelineRail] [--switcher] [--section] [out.wikitext]
+
+--section writes only the ====Timeline==== section, calling the timeline through the wrapper template {{TimelineRail/outline}}
+(Wiktionary does not allow {{#invoke:}} directly in the entry namespace), to paste into the entry by hand. The tool itself
+never edits an entry. |toc=no keeps the section titles plain, so the entry's own headings and table of contents are not touched.
 
 The entry is fetched live (Wiktionary text is CC BY-SA 4.0; say so in the edit summary: "copy of [[quarantine]] with a
 timeline section"). The timeline goes at the end of the English Noun section, before Verb. Every event is a dated
@@ -17,7 +21,9 @@ root = pathlib.Path(__file__).resolve().parent.parent
 FLAGS = [a for a in sys.argv[1:] if a.startswith('--')]
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 MODULE = next((f.split('=', 1)[1] for f in FLAGS if f.startswith('--module=')), 'TimelineRail')
-out = pathlib.Path(ARGS[0]) if ARGS else root / 'drafts' / 'Wiktionary_User_Fanaro009_quarantine__lua.wikitext'
+SECTION = '--section' in FLAGS
+FLAGS = [f for f in FLAGS if f != '--section']
+out = pathlib.Path(ARGS[0]) if ARGS else root / 'drafts' / ('Wiktionary_quarantine__timeline_section.wikitext' if SECTION else 'Wiktionary_User_Fanaro009_quarantine__lua.wikitext')
 
 entry = subprocess.run(['curl', '-s', '--max-time', '40', '-A', 'timeline-draft/1.0',
                         'https://en.wiktionary.org/w/index.php?title=quarantine&action=raw'],
@@ -51,6 +57,12 @@ EVENTS = """\
 """
 
 timeline = '====Timeline====\nDated quotations of the noun above, by sense.\n' + invoke(MODULE, 'quarantine', EVENTS, flags=FLAGS) + '\n\n'
+if SECTION:
+    call = '{{#invoke:%s|outline |id=quarantine\n|text=\n' % MODULE
+    if call not in timeline:
+        raise SystemExit('--section works without --switcher only')
+    out.write_text(timeline.replace(call, '{{TimelineRail/outline\n|id=quarantine\n|toc=no\n|text=\n').rstrip('\n') + '\n')
+    print('wrote', out); raise SystemExit(0)
 marker = '\n===Verb===\n'
 head, sep, rest = entry.partition('==English==')
 eng = rest

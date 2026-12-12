@@ -1,0 +1,32 @@
+====Timeline====
+Dated quotations of the noun above, by sense.
+{{TimelineRail/outline
+|id=quarantine
+|toc=no
+|text=
+!!== A period of forty days: widows, kings and Venice ==
+!!* 1448 ;; Venice's lazaret ;; The entry dates to 1448 the forty-day isolation of ships at [[Venice]]'s [[lazaret]], to avoid new outbreaks of the [[bubonic plague]].
+!!* c. 1523 ;; A widow's forty days ;; John Rastell, ''Exposiciones Terminorum Legum Anglorum'': ''querentyne'' is the forty days in which a widow may hold the manor house while her dower is assigned.
+!!* 1728 ;; The King's quarantain ;; Ephraim Chambers, ''Cyclopaedia'': "Quarantain of the King" is a truce of forty days appointed by St. Louis, during which no revenge could be taken on the relations or friends of the enemy.
+!!* 1818 ;; Forty days of security ;; Alexander Ranken, ''The History of France'': the King's ''quarantain'' gave forty days to the friends or relations of a principal in a private war to grant or find security.
+!!== Isolation against disease ==
+!!* 1649 ;; Galleys at Toulon ;; ''Moderate Intelligencer'': the galleys at [[Toulon]] are about to finish their ''Quarantaine'' when three more arrive and delay them.
+!!* 26 November 1663 ;; Pepys on the word ;; [[Samuel Pepys]], ''Diary'': ships must "perform their Quarantine"; he notes it was set at 30 days, "contrary to the import of the word", and that in general use it now means the thing, not the time spent in doing it.
+!!* 1796 ;; Dogs ;; Edward Darwin, ''Zoonomia'': the "dreadful malady" could be ended by making all the dogs of Great Britain perform a kind of quarantine for some weeks.
+!!* 1859 ;; Lepers ;; J. M. Jephson, ''Narrative of a Walking Tour in Brittany'': the lepers often sought a voluntary death as the only escape from their "perpetual quarantine".
+!!* 1922 ;; Plants ;; ''Encyclopaedia Britannica'', 12th ed.: imported plants were once grown in a quarantine ground under a Government botanist until it was certain they had no disease.
+!!* 20 March 2020 ;; Home quarantine ;; ''Taiwan News'': President Tsai thanks everyone who has dutifully followed home quarantine and self-health management.
+!!== Figurative uses and a place ==
+!!* 1667 ;; A long quarantine ;; John Denham, ''The Second Advice to a Painter'': Sandwich is to "languish a long Quarrentine" in Spain until he is clean.
+!!* April 1806 ;; A place of quarantine ;; Reginald Heber, ''Journal'': wood, millet, rye, barley and wheat are brought to the quarantine to barter with the Cossacks for salt.
+!!* 27 November 1816 ;; Family events ;; [[Lord Byron]], Letter: "What I wish to put under Quarantine are family events."
+!!== Politics ==
+!!* 16 December 1891 ;; Diplomatic quarantine ;; ''New York Times'': a great power that establishes "diplomatic quarantine" against smaller states.
+!!* 6 October 1937 ;; Roosevelt's quarantine ;; ''New York Herald Tribune'': President Roosevelt advocates "a collective 'quarantine' of aggressor nations", a use the entry's etymology says was popularized by his administration's approach to the Axis powers.
+!!* 22 October 1962 ;; Kennedy and Cuba ;; [[John F. Kennedy]], Address to the American People: "a strict quarantine on all offensive military equipment under shipment to Cuba is being initiated", during the [[Cuban Missile Crisis]].
+!!== Computing ==
+!!* 21 March 1988 ;; Canary ;; ''InfoWorld'': Canary, a "quarantine" program used as a sample to test for a virus.
+!!* 2 February 1989 ;; Futile quarantine ;; ''American Banker'': at least one expert says a quarantine can be futile if the software carries a time-activated virus.
+!!* December 2004 ;; Quarantined mail ;; ''.Net'', No. 131: if the sender does not click the link, the message stays "in quarantine".
+
+}}
