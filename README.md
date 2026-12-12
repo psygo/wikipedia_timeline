@@ -222,6 +222,20 @@ write drafts for the sandbox names); `lua/README.md` has the step by step, and t
 
 The test page `lua/Module_TimelineRail__test.wikitext` goes on any user subpage (it calls the sandbox module).
 
+## Wiktionary (en.wiktionary.org)
+
+Wiktionary is a separate wiki: it does not read the modules, templates or stylesheets of Wikipedia, so the pieces must be
+copied there, once, under the same names. Scribunto and TemplateStyles are installed there. The modules need no change.
+`tools/wiki_push.py` only touches en.wikipedia.org, so these pages are pasted by hand (or after a Wiktionary login is added
+to the tool, which has not been done).
+
+<table>
+<tr><th>Page on Wiktionary</th><th>Paste from</th><th>What</th></tr>
+<tr><td><a href="https://en.wiktionary.org/w/index.php?title=Module:TimelineRail&amp;action=edit">Module:TimelineRail</a></td><td><a href="lua/Module_TimelineRail.lua">lua/Module_TimelineRail.lua</a></td><td>the timeline</td></tr>
+<tr><td><a href="https://en.wiktionary.org/w/index.php?title=Template:TimelineRail/styles.css&amp;action=edit">Template:TimelineRail/styles.css</a></td><td><a href="template/TimelineRail__styles.css">template/TimelineRail__styles.css</a></td><td>its look (content model: Sanitized CSS)</td></tr>
+<tr><td><a href="https://en.wiktionary.org/w/index.php?title=User:Fanaro009/niger&amp;action=edit">User:Fanaro009/niger</a></td><td><a href="drafts/Wiktionary_User_Fanaro009_niger__lua.wikitext">drafts/Wiktionary_User_Fanaro009_niger__lua.wikitext</a></td><td>copy of the entry <a href="https://en.wiktionary.org/wiki/niger">niger</a> with a Timeline section in Latin (made by <code>tools/convert_niger.py</code>)</td></tr>
+</table>
+
 ## Wikipedia pages on pt.wikipedia.org
 
 The same modules and styles, copied to the Portuguese Wikipedia (each wiki has its own copy: modules cannot be called across wikis).

@@ -1,0 +1,178 @@
+<!-- Copy of [[niger]] (CC BY-SA 4.0, see that entry's history for attribution) with a timeline section added. -->
+{{also|Niger|Níger}}
+==English==
+[[File:Guizotia abyssinica niger.jpg|thumb|'''niger''', ''Guizotia abyssinica'']]
+
+===Etymology===
+From the name of the {{w|Niger River}}, from {{der|en|la|Nigris}}. See further etymology at {{m|en|Niger}}.
+
+===Pronunciation===
+* {{IPA|en|/ˈnaɪd͡ʒə(ɹ)/}}
+
+===Noun===
+{{en-noun|-}}
+
+# An [[Ethiopia]]n [[herb]] ({{taxlink|Guizotia abyssinica|species}}), grown for its [[seed]] and edible [[oil]].
+#: {{synonyms|en|noog|noug|nug}}
+
+===References===
+* {{R:OED Online|Niger|n.2|126913|September 2003}}
+
+===Anagrams===
+* {{anagrams|en|a=eginr|re-nig|Reign|Negri|reign|ringe|renig|Grine|Reing|Grein|nigre}}
+
+{{C|en|Composites}}
+
+==Latin==
+
+===Alternative forms===
+* {{l|la|nigrus}}
+
+===Etymology===
+{{ety|la|:uder<unc>|ine-pro:*negʷ-<t:bare, naked>}}
+{{unc|la}} origin,<ref>{{R:itc:EDL|page=409|head=niger}}</ref> but possibly from {{der|la|ine-pro|*negʷ-||bare, naked}} if this root is assumed also to be the source of {{m|ine-pro|*nókʷts||night}} ({{m+|la|nox}}), thus “black” would attest the intermediate meaning between “bare” and “night”.<ref>{{cite book|last=Watkins|first=Calvert|year=2000|title=The American Heritage Dictionary of Indo-European Roots|edition=‬2nd|publisher=Houghton Mifflin Co.}}‬</ref> Possibly cognate with {{cog|xum|𐌍𐌉𐌓𐌖|t=(possibly) dark, black}},<ref>‪{{cite book|de|last=Planta|first=Robert|year=2011|title=Grammatik der Oskisch-Umbrischen Dialekts}}‬</ref> though this form (thought to be accusative singular) is not mentioned in De Vaan.
+
+===Pronunciation===
+* {{la-IPA}}
+
+===Adjective===
+{{la-adj|niger/nigr|sup=nigerrimus}}
+
+# [[wan]], shining [[black]] (as opposed to {{m|la|āter}}, dull black)
+#: {{syn|la|fuscus}}
+#: {{ant|la|candidus|t1=shining white}}
+#: {{ux|la|'''Nigrum''' in candida vertere.|To turn '''black''' into white.}}
+#* {{see citations|la}}
+# {{lb|la|hair or eye color}} [[black]], dark [[brown]]
+#* {{RQ|la|Ovid|Amores|2.4|passage=Leda fuit '''nigra''' conspicienda coma [...]|t=[[Leda]] was famed for her '''black''' hair [...]}}
+#* {{RQ|la|Suetonius|De vita Caesarum libri VIII|Vita divi Iuli.45|passage=Fuisse traditur excelsa statura, colore candido, teretibus membris, ore paulo pleniore, '''nigris''' uegetisque oculis [...]|t=It is said that [Caesar] was tall, of a fair complexion, round limbed, rather full faced, with eyes '''black''' and piercing [...]}}
+#* {{RQ|la|Suetonius|De vita Caesarum libri VIII|Vita Neronis.1|passage=[...] atque in fidem maiestatis adeo permulsisse malas, ut e '''nigro''' rutilum aerique similem capillum redderent.|t=And as a token of their divinity it is said that they stroked [Lucius Domitius'] cheeks and turned his '''black''' beard [and hair] to a ruddy hue, like that of bronze.}}
+# [[bad]]; [[evil]]; [[ill-omened]]
+
+====Usage notes====
+* One of the primary Latin terms used to describe hair color in prose, alongside {{m|la|rūfus|gloss=red or brown}}, {{m|la|rutilus|gloss=blond, bright red}}, {{m|la|cānus|gloss=grey, white}}, and, in Augustan Latin, {{m|la|flāvus|gloss=fair}}. [[Brown]] hair not dark enough to be considered ''niger'' could be described as {{m|la|rūfus}}, and from the Augustan period on as {{m|la|subflāvus}}.
+* One of the primary Latin terms used to describe eye color in prose, alongside {{m|la|rāvus}}, {{m|la|caesius}}, and (chiefly in Augustan Latin and onwards) {{m|la|caeruleus}} and {{m|la|glaucus}}.
+* Widely used as a [[specific epithet]].
+
+====Timeline====
+{{#invoke:TimelineRail|outline |id=niger
+|text=
+!!* Late 1st century BC ;; Ovid, ''Amores'' ;; ''Niger'' (here ''nigra'') describes dark hair: ''Leda fuit '''nigra''' conspicienda coma'', "Leda was famed for her black hair" (''Amores'' 2.4).
+!!* c. AD 121 ;; Suetonius, ''De vita Caesarum'' ;; ''Niger'' describes the eyes of Julius Caesar, ''nigris uegetisque oculis'', "black and piercing eyes" (''Vita divi Iuli'' 45), and the hair of Nero's ancestor Lucius Domitius, turned "from black to ruddy" (''Vita Neronis'' 1).
+}}
+
+====Declension====
+{{la-adecl|niger/nigr}}
+
+====Derived terms====
+{{col|la
+|alboniger
+|nigellus
+|nigritia
+|subniger
+}}
+
+====Descendants====
+{{top3}}
+* Balkano-Romance:
+** {{desc|rup|negru|alts=1}}
+** {{desc|ruo|negru}}
+** {{desc|ruq|negru}}
+** {{desc|ro|negru}}
+* Italo-Dalmatian:
+** {{desc|co|negru|neru}}
+** {{desc|ist|nìgro|nìgaro}}
+** {{desc|it|negro|nero}}
+** {{desc|nap|nicro|niro}}
+** {{desc|scn|nìguru|nìvuru|nìuru}}
+** {{desc|vec|nero}}
+*** {{desc|dlm|niar|bor=1}}
+* Rhaeto-Romance:
+** {{desc|fur|neri}}
+** {{desc|lld|neigher}}
+** {{desc|rm|nair|neir|ner|negher}}
+* Gallo-Italic:
+** {{desc|egl|naigher}}
+** {{desc|lij|neigro}}
+** {{desc|lmo|negar|negher}}
+** {{desc|pms|neir|négher}}
+** {{desc|rgn|négar|nìgar}}
+* Gallo-Romance:
+** Northern:
+*** {{desc|frp|nêr}}
+*** {{desc|fro|noir}} {{see desc}}
+** Southern:
+*** {{desc|ca|negre}}
+**** {{desc|an|negre|bor=1}}
+*** {{desctree|pro|negre}}
+* Ibero-Romance:
+** {{desc|an|negro|niero}}
+** {{desc|roa-opt|negro}} {{see desc}}
+** {{desc|roa-ole|negru}}
+*** {{desc|ast|negru|alts=1}}
+*** {{desc|ext|negru}}
+*** {{desc|roa-leo|negru}}
+*** {{desc|mwl|negro}}
+** {{desc|osp|negro}}
+*** {{desc|lad|negro}}
+*** {{desc|es|negro}} {{see desc}}
+* Borrowings:
+** {{desc|eo|nigra|bor=1}}
+*** {{desc|io|nigra|bor=1}}
+** {{desc|ia|nigre|bor=1}}
+{{bottom}}
+
+====See also====
+{{table:colors/la}}
+
+===References===
+{{reflist}}
+
+===Further reading===
+* {{R:la:L&S}}
+* {{R:la:Elementary Lewis}}
+* {{R:la:Gaffiot}}
+* {{R:la:Peck}}
+* {{R:Smith's Persons}}
+* {{R:la:DÉRom|'nIgr-u}}
+
+{{topics|la|Colors}}
+
+==Serbo-Croatian==
+
+===Etymology===
+{{bor+|sh|en|nigger}}.
+
+===Pronunciation===
+* {{IPA|sh|/nîɡer/}}
+* {{hyphenation|sh|ni|ger}}
+
+===Noun===
+{{sh-noun|nȉger|m-in}}
+
+# {{lb|sh|slang|offensive|ethnic slur}} [[nigger]]
+#: {{syn|sh|cr̀nac}}
+
+====Declension====
+{{sh-decl-noun
+|niger|nigeri
+|nigera|nigera
+|nigeru|nigerima
+|niger|nigere
+|nigere|nigeri
+|nigeru|nigerima
+|nigerem|nigerima
+}}
+
+===References===
+* {{R:sh:HJP|eF1gXRI%3D}}
+
+==Swedish==
+
+===Verb===
+{{head|sv|verb form}}
+
+# {{inflection of|sv|niga||pres}}
+
+===Anagrams===
+* {{anagrams|sv|a=eginr|Inger|inger|regin|ringe}}
