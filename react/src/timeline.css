@@ -77,13 +77,18 @@
 	position: absolute;
 	top: calc( 0.8em - 5px );
 	left: 0;
+	/* One 12 px disc with a 2 px ring, a 1 px gap and the dot inside (the gap is drawn with an inset
+	   shadow in the page colour, so it also hides the rail). The ring is as thick as two pixels
+	   because a 1 px ring falls on half pixels on 1x and fractional-scale screens and breaks up; the
+	   -1px margin keeps the centre where it was (10 px box), so the left/top rules below still apply. */
 	box-sizing: border-box;
-	width: 10px;
-	height: 10px;
-	border: 2px solid var( --background-color-base, #fff );
+	width: 12px;
+	height: 12px;
+	margin: -1px;
+	border: 2px solid var( --color-progressive, #36c );
 	border-radius: 50%;
 	background: var( --color-progressive, #36c );
-	box-shadow: 0 0 0 1px var( --color-progressive, #36c );
+	box-shadow: inset 0 0 0 1px var( --background-color-base, #fff );
 }
 
 .wt-timeline__date {
@@ -360,13 +365,15 @@
 	z-index: 2;
 	top: calc( 0.8em - 5px );
 	left: 0;
+	/* same dot as above, on the row of a collapsible item */
 	box-sizing: border-box;
-	width: 10px;
-	height: 10px;
-	border: 2px solid var( --background-color-base, #fff );
+	width: 12px;
+	height: 12px;
+	margin: -1px;
+	border: 2px solid var( --color-progressive, #36c );
 	border-radius: 50%;
 	background: var( --color-progressive, #36c );
-	box-shadow: 0 0 0 1px var( --color-progressive, #36c );
+	box-shadow: inset 0 0 0 1px var( --background-color-base, #fff );
 }
 
 /* Hollow dot when collapsed. */
@@ -539,7 +546,7 @@
 
 .wt-timeline__item--section > .wt-timeline__row::before {
 	background: var( --color-destructive, #d33 );
-	box-shadow: 0 0 0 1px var( --color-destructive, #d33 );
+	border-color: var( --color-destructive, #d33 );
 }
 
 .wt-timeline__item--section.mw-collapsed > .wt-timeline__row::before {
