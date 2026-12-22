@@ -89,8 +89,8 @@
 	top: calc( 0.8em - 5px );
 	left: 0;
 	/* One 12 px disc: a 1 px ring (a border, so it snaps to whole device pixels and stays crisp on 1x and
-	   fractional-scale screens), a 2.5 px gap (an inset shadow in the page colour, which also hides the
-	   rail) and the 5 px dot inside. The -1px margin keeps the centre where it was (10 px box), so the
+	   fractional-scale screens), a 2 px gap (an inset shadow in the page colour, which also hides the
+	   rail) and the 6 px dot inside. The -1px margin keeps the centre where it was (10 px box), so the
 	   left/top rules below still apply. */
 	box-sizing: border-box;
 	width: 12px;
@@ -99,7 +99,7 @@
 	border: 1px solid var( --color-progressive, #36c );
 	border-radius: 50%;
 	background: var( --color-progressive, #36c );
-	box-shadow: inset 0 0 0 2.5px var( --background-color-base, #fff );
+	box-shadow: inset 0 0 0 2px var( --background-color-base, #fff );
 }
 
 .wt-timeline__date {
@@ -404,7 +404,7 @@
 	border: 1px solid var( --color-progressive, #36c );
 	border-radius: 50%;
 	background: var( --color-progressive, #36c );
-	box-shadow: inset 0 0 0 2.5px var( --background-color-base, #fff );
+	box-shadow: inset 0 0 0 2px var( --background-color-base, #fff );
 }
 
 /* Hollow dot when collapsed. */
