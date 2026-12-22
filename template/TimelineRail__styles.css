@@ -577,7 +577,7 @@
 
 .wt-timeline__item--section > .wt-timeline__row::before {
 	background: var( --color-destructive, #d33 );
-	border-color: var( --color-destructive, #d33 );
+	border: 2px solid var( --color-destructive, #d33 );
 }
 
 .wt-timeline__item--section.mw-collapsed > .wt-timeline__row::before {
